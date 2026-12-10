@@ -261,7 +261,7 @@ ${'─'.repeat(70)}
 OPEN SOURCE CONTRIBUTIONS
 ${'─'.repeat(70)}
 
-  • OpenFreqBench │ Creator │ github.com/jlmayorga/openfreqbench
+  • OpenFreqBench │ Creator │ github.com/jlmayorgaco/py-power-systems-frequency-estimator-open-bench
   • Control Systems Toolbox │ Contributor │ MATLAB/Octave
   • FPGA Examples │ Creator │ Educational Verilog examples
   • Astro Terminal │ Creator │ Terminal component for Astro

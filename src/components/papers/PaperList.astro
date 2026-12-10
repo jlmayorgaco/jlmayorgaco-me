@@ -9,13 +9,57 @@ interface Props {
 const { papers } = Astro.props;
 ---
 
-<div class="paper-list">
+<search class="paper-search" hidden>
+  <label for="paper-query">Search academic work</label>
+  <input type="search" id="paper-query" placeholder="Title, author, venue or year" aria-controls="paper-results" />
+  <output for="paper-query" aria-live="polite"></output>
+</search>
+<div id="paper-results" class="paper-list">
   {papers.map((paper) => (
-    <PaperCard paper={paper} />
+    <div data-paper={[paper.data.title, ...paper.data.authors, paper.data.venue, paper.data.year].join(' ')}>
+      <PaperCard paper={paper} />
+    </div>
   ))}
 </div>
 
+<script>
+  const search = document.querySelector<HTMLElement>('.paper-search');
+  const input = search?.querySelector('input');
+  const status = search?.querySelector('output');
+  if (search && input && status) {
+    const normalize = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+    const entries = Array.from(document.querySelectorAll<HTMLElement>('[data-paper]'), element => ({
+      element, text: normalize(element.dataset.paper ?? ''),
+    }));
+    const filter = () => {
+      const terms = normalize(input.value.trim()).split(/\s+/);
+      let count = 0;
+      for (const { element, text } of entries) {
+        element.hidden = !terms.every(term => text.includes(term));
+        if (!element.hidden) count++;
+      }
+      status.value = count ? `${count} of ${entries.length} works` : 'No matches. Try another title, author or year.';
+    };
+    input.addEventListener('input', filter);
+    filter();
+    search.hidden = false;
+  }
+</script>
+
 <style>
+  .paper-search:not([hidden]) { display: grid; gap: var(--space-xs); margin-bottom: var(--space-lg); }
+  label { font-weight: 600; }
+  input {
+    min-height: 44px;
+    width: min(100%, 36rem);
+    padding: var(--space-sm) var(--space-md);
+    border: 1px solid var(--panel-border);
+    border-radius: var(--radius-sm);
+    background: var(--lab-bg-panel);
+    color: var(--lab-text-primary);
+    font: inherit;
+  }
+  output { color: var(--lab-text-secondary); font-size: 0.875rem; }
   .paper-list {
     display: flex;
     flex-direction: column;

@@ -1,14 +1,13 @@
-import { getCollection } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import { CONTACT } from '../config';
 import type { TerminalData, TerminalProject, TerminalPaper, TerminalResearch, TerminalProfile, TerminalContact } from './terminalTypes';
 
-export async function getTerminalData(): Promise<TerminalData> {
-  const [projects, papers, research] = await Promise.all([
-    getCollection('projects'),
-    getCollection('papers'),
-    getCollection('research'),
-  ]);
-
-  const terminalProjects: TerminalProject[] = projects
+export function getTerminalData(
+  projects: CollectionEntry<'projects'>[],
+  papers: CollectionEntry<'papers'>[],
+  research: CollectionEntry<'research'>[],
+): TerminalData {
+  const terminalProjects: TerminalProject[] = [...projects]
     .sort((a, b) => b.data.order - a.data.order)
     .map(p => ({
       id: p.id,
@@ -49,10 +48,9 @@ export async function getTerminalData(): Promise<TerminalData> {
   };
 
   const contact: TerminalContact = {
-    email: 'hello@jlmayorga.co',
-    github: 'github.com/jlmayorga',
-    linkedin: 'linkedin.com/in/jlmayorga',
-    twitter: 'twitter.com/jlmayorga',
+    email: CONTACT.email,
+    github: CONTACT.github,
+    linkedin: CONTACT.linkedin,
   };
 
   const techStack = [

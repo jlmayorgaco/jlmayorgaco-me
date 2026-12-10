@@ -1,10 +1,10 @@
 ---
-title: "Benchmarking Dynamic Frequency Estimators for Low-Inertia IBR Grids"
-venue: "SGSMA 2026 — Symposium on Grid Stability and Modern Power Systems"
+title: "Benchmarking Dynamic Frequency Estimators for Low-Inertia IBR Grids: A Latency-Robustness Trade-Off Analysis"
+venue: "2026 5th International Conference on Smart Grid Synchronized Measurements and Analytics (SGSMA)"
 year: 2026
-authors: ["J.L. Mayorga", "R. Hernandez", "M. Rodriguez"]
-abstract: "This paper presents a comprehensive benchmarking framework for evaluating dynamic frequency estimators in low-inertia power systems with inverter-based resources (IBR). We evaluate multiple estimation methods including IpDFT, SRF-PLL, SOGI-FLL, EKF/UKF/RA-EKF, Koopman-based approaches, and machine learning estimators under realistic stress scenarios. Our methodology focuses on the latency vs robustness trade-off, identifying hidden failure modes and establishing performance boundaries for each technique."
-pdf: "https://arxiv.org/abs/2601.12345"
+authors: ["Jorge Luis Mayorga Taborda", "Yessica Africano Rodriguez", "Fernando Jimenez"]
+abstract: "A comparison of 16 dynamic frequency estimators across 34 test scenarios. The benchmark examines how quickly and reliably each method tracks the grid frequency during disturbances in inverter-based power systems."
+doi: "https://doi.org/10.1109/SGSMA65955.2026.11618772"
 status: "published"
 featured: true
 ---
@@ -21,7 +21,7 @@ featured: true
 - IpDFT (Interpolated Discrete Fourier Transform)
 - SRF-PLL (Synchronous Reference Frame PLL)
 - SOGI-FLL (Second-Order Generalized Integrator FLL)
-- EKF / UKF / RA-EKF (Extended/Unscented/Re алгоритми Kalman Filters)
+- EKF / UKF / RA-EKF (Kalman filter variants)
 - Koopman-based methods
 - ML estimators
 

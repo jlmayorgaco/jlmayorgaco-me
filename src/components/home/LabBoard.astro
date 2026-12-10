@@ -3,36 +3,33 @@ import type { CollectionEntry } from 'astro:content';
 import type { TerminalData } from '../../lib/terminal/terminalTypes';
 import Icon from '../ui/Icon.astro';
 import HomeTerminal from './HomeTerminal';
-import SignalWaveform from '../ui/SignalWaveform.astro';
-import SystemMetricsStrip from '../ui/SystemMetricsStrip.astro';
-import { SOCIAL_LINKS } from '../../lib/config';
+import ExperimentDisplay from './ExperimentDisplay.astro';
+import { DASHBOARDS } from '../../lib/datalab/registry';
 import IdentityPanel from '../identity-panel/IdentityPanel.astro';
 import { identityPanelData } from '../identity-panel/identity-panel.data';
 
 interface Props {
   projects: CollectionEntry<'projects'>[];
   posts: CollectionEntry<'research'>[];
-  papersCount?: number;
-  portfolioCount?: number;
-  blogCount?: number;
-  tutorialsCount?: number;
-  terminalData?: TerminalData;
+  tutorialsCount: number;
+  terminalData: TerminalData;
 }
-const { projects, posts, papersCount = 0, portfolioCount = 0, blogCount = 0, tutorialsCount = 0, terminalData } = Astro.props;
+const { projects, posts, tutorialsCount, terminalData } = Astro.props;
+
+const modules = [
+  { id: 'projects', title: 'Projects', description: 'Engineering projects', icon: 'projects', count: terminalData.projects.length },
+  { id: 'research', title: 'Research', description: 'Lab notes', icon: 'research', count: terminalData.research.length },
+  { id: 'papers', title: 'Papers', description: 'Academic works', icon: 'papers', count: terminalData.papers.length },
+  { id: 'datalab', title: 'Data Lab', description: 'Dashboards', icon: 'database', count: DASHBOARDS.length },
+  { id: 'tutorials', title: 'Tutorials', description: 'Technical guides', icon: 'file', count: tutorialsCount },
+];
 
 ---
 
 <div class="lab-board stagger-in">
   <!-- Row 1: Main Hero Area -->
   <div class="board-row main-row">
-    <!-- Left Panel: Identity/Chip -->
-    <!--
-    <IdentityPanel
-      socialLinks={SOCIAL_LINKS}
-      experienceStartYear={2017}
-    />
-    -->
-   <IdentityPanel data={identityPanelData} />
+    <IdentityPanel data={identityPanelData} />
     <!-- Center: Main Monitor/Hero (ENHANCED) -->
     <div class="panel monitor-panel monitor-enhanced-frame panel-reveal-delay-1">
       <!-- Hardware mounts / corner decorations -->
@@ -46,7 +43,7 @@ const { projects, posts, papersCount = 0, portfolioCount = 0, blogCount = 0, tut
       <div class="panel-header monitor-header">
         <div class="header-left">
           <span class="label-tag">MAIN DISPLAY</span>
-          <span class="screen-mode led-blink">LIVE</span>
+          <span class="screen-mode">SIGNAL ANALYSIS</span>
         </div>
         <div class="panel-leds">
           <span class="led led-green led-pulse" title="System Active"></span>
@@ -56,21 +53,13 @@ const { projects, posts, papersCount = 0, portfolioCount = 0, blogCount = 0, tut
       </div>
       
       <div class="panel-content monitor-content">
-        <!-- Signal Waveform Section -->
-        <div class="monitor-signal" style="display:none">
-          <SignalWaveform />
-        </div>
-        
-        <!-- Main Terminal Display -->
-        <div class="hero-monitor">
-          {terminalData && (
-            <HomeTerminal client:load data={terminalData} />
-          )}
-        </div>
+        <ExperimentDisplay />
+        <details class="terminal-drawer">
+          <summary>Command terminal</summary>
+          <HomeTerminal client:load data={terminalData} />
+        </details>
       </div>
       
-      <!-- System Metrics Strip -->
-      <SystemMetricsStrip />
     </div>
 
     <!-- Right Panel: Quick Info -->
@@ -86,7 +75,7 @@ const { projects, posts, papersCount = 0, portfolioCount = 0, blogCount = 0, tut
       <div class="panel-content">
         <div class="info-section">
           <span class="info-label">LOCATION</span>
-          <span class="info-value">Research Lab</span>
+          <span class="info-value">Bogotá, Colombia</span>
         </div>
         <div class="info-section">
           <span class="info-label">FOCUS</span>
@@ -101,7 +90,7 @@ const { projects, posts, papersCount = 0, portfolioCount = 0, blogCount = 0, tut
         </div>
         <div class="info-section">
           <span class="info-label">CONTACT</span>
-          <a href="/contact" class="info-link">hello@jlmayorga.co</a>
+          <a href="/contact/" id="contact" class="info-link">Contact Jorge</a>
         </div>
         
         <!-- Now/Currently Section -->
@@ -136,113 +125,21 @@ const { projects, posts, papersCount = 0, portfolioCount = 0, blogCount = 0, tut
     </div>
   </div>
 
-  <!-- Metrics Strip -->
-  <div class="board-row metrics-row panel-reveal-delay-1">
-    <div class="metric-item">
-      <span class="metric-value">{projects.length}</span>
-      <span class="metric-label">Projects</span>
-      <span class="metric-led"></span>
-    </div>
-    <div class="metric-divider"></div>
-    <div class="metric-item">
-      <span class="metric-value">{papersCount}</span>
-      <span class="metric-label">Papers</span>
-      <span class="metric-led"></span>
-    </div>
-    <div class="metric-divider"></div>
-    <div class="metric-item">
-      <span class="metric-value">{posts.length}</span>
-      <span class="metric-label">Research</span>
-      <span class="metric-led"></span>
-    </div>
-    <div class="metric-divider"></div>
-    <div class="metric-item">
-      <span class="metric-value">{tutorialsCount}</span>
-      <span class="metric-label">Tutorials</span>
-      <span class="metric-led"></span>
-    </div>
-    <div class="metric-divider"></div>
-    <div class="metric-item">
-      <span class="metric-value">3</span>
-      <span class="metric-label">Dashboards</span>
-      <span class="metric-led"></span>
-    </div>
-  </div>
-
-  <!-- Row 2: Modules -->
-  <div class="board-row modules-row">
-    <a href="/projects" id="projects" class="panel module-card card-lift panel-reveal-delay-1">
-      <div class="panel-header compact">
-        <div class="header-left">
-          <span class="label-tag">PROJECTS</span>
+  <nav class="board-row modules-row" aria-label="Explore the lab">
+    {modules.map(({ id, title, description, icon, count }) => (
+      <a href={'/' + id + '/'} {id} class="panel module-card card-lift">
+        <div class="panel-header compact">
+          <span class="label-tag">{title.toUpperCase()}</span>
+          <span class="module-arrow"><Icon name="arrow" size={14} /></span>
         </div>
-        <span class="module-arrow">
-          <Icon name="arrow" size={14} />
-        </span>
-      </div>
-      <div class="panel-content module-content">
-        <div class="module-icon">
-          <Icon name="projects" size={28} />
+        <div class="panel-content module-content">
+          <div class="module-icon"><Icon name={icon} size={28} /></div>
+          <span class="module-count">{count}</span>
+          <span class="module-desc">{description}</span>
         </div>
-        <span class="module-count">{projects.length}</span>
-        <span class="module-desc">Engineering Projects</span>
-      </div>
-    </a>
-
-    <a href="/research" id="research" class="panel module-card card-lift panel-reveal-delay-2">
-      <div class="panel-header compact">
-        <div class="header-left">
-          <span class="label-tag">RESEARCH</span>
-        </div>
-        <span class="module-arrow">
-          <Icon name="arrow" size={14} />
-        </span>
-      </div>
-      <div class="panel-content module-content">
-        <div class="module-icon">
-          <Icon name="research" size={28} />
-        </div>
-        <span class="module-count">{posts.length}</span>
-        <span class="module-desc">Lab Notes</span>
-      </div>
-    </a>
-
-    <a href="/papers" id="papers" class="panel module-card card-lift panel-reveal-delay-3">
-      <div class="panel-header compact">
-        <div class="header-left">
-          <span class="label-tag">PAPERS</span>
-        </div>
-        <span class="module-arrow">
-          <Icon name="arrow" size={14} />
-        </span>
-      </div>
-      <div class="panel-content module-content">
-        <div class="module-icon">
-          <Icon name="papers" size={28} />
-        </div>
-        <span class="module-count">{papersCount}</span>
-        <span class="module-desc">Publications</span>
-      </div>
-    </a>
-
-    <a href="/datalab" id="datalab" class="panel module-card card-lift panel-reveal-delay-4">
-      <div class="panel-header compact">
-        <div class="header-left">
-          <span class="label-tag">DATA LAB</span>
-        </div>
-        <span class="module-arrow">
-          <Icon name="arrow" size={14} />
-        </span>
-      </div>
-      <div class="panel-content module-content">
-        <div class="module-icon">
-          <Icon name="database" size={28} />
-        </div>
-        <span class="module-count">3</span>
-        <span class="module-desc">Dashboards</span>
-      </div>
-    </a>
-  </div>
+      </a>
+    ))}
+  </nav>
 
   <!-- Row 3: Featured Content -->
   <div class="board-row content-row">
@@ -257,7 +154,7 @@ const { projects, posts, papersCount = 0, portfolioCount = 0, blogCount = 0, tut
         </a>
       </div>
       <div class="panel-content content-grid">
-        {projects.map((project, i) => (
+        {projects.map((project) => (
           <a href={`/projects/${project.id}`} class="content-card card-lift">
             <div class="card-header">
               <div class="card-status">
@@ -315,62 +212,11 @@ const { projects, posts, papersCount = 0, portfolioCount = 0, blogCount = 0, tut
   }
 
   .main-row {
-    grid-template-columns: 280px 1fr 260px;
-  }
-
-  .metrics-row {
-    grid-template-columns: repeat(9, 1fr);
-    align-items: center;
-    padding: var(--space-sm) var(--space-md);
-    background: var(--lab-bg-dark);
-    border: 1px solid var(--panel-border);
-    border-radius: var(--radius-lg);
-  }
-
-  .metric-item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2px;
-    padding: var(--space-xs) 0;
-    position: relative;
-  }
-
-  .metric-value {
-    font-family: var(--font-display);
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: var(--lab-text-primary);
-    line-height: 1;
-  }
-
-  .metric-label {
-    font-family: var(--font-mono);
-    font-size: 0.5625rem;
-    color: var(--lab-text-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-  }
-
-  .metric-led {
-    position: absolute;
-    top: 0;
-    right: 25%;
-    width: 4px;
-    height: 4px;
-    border-radius: 50%;
-    background: var(--accent-cyan);
-    box-shadow: 0 0 4px var(--accent-cyan-glow);
-  }
-
-  .metric-divider {
-    width: 1px;
-    height: 32px;
-    background: var(--panel-border);
+    grid-template-columns: minmax(225px, 280px) minmax(0, 1fr) minmax(185px, 260px);
   }
 
   .modules-row {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 
   .content-row {
@@ -667,11 +513,6 @@ const { projects, posts, papersCount = 0, portfolioCount = 0, blogCount = 0, tut
     padding: var(--space-sm);
   }
 
-  .hero-monitor {
-    position: relative;
-    overflow: hidden;
-    height: 100%;
-  }
 
   /* Info Panel */
   .info-section {
@@ -991,15 +832,7 @@ const { projects, posts, papersCount = 0, portfolioCount = 0, blogCount = 0, tut
   /* Responsive */
   @media (max-width: 1024px) {
     .main-row {
-      grid-template-columns: 1fr;
-    }
-
-    .metrics-row {
-      grid-template-columns: repeat(3, 1fr);
-    }
-
-    .metric-divider:nth-child(6) {
-      display: none;
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .modules-row {
@@ -1088,9 +921,6 @@ const { projects, posts, papersCount = 0, portfolioCount = 0, blogCount = 0, tut
       font-size: 0.5625rem;
     }
 
-    .hero-monitor {
-      border-radius: var(--radius-md);
-    }
 
     .screen-header {
       margin-bottom: var(--space-xs);
@@ -1264,24 +1094,7 @@ const { projects, posts, papersCount = 0, portfolioCount = 0, blogCount = 0, tut
   }
 
   @media (max-width: 640px) {
-    .metrics-row {
-      grid-template-columns: repeat(3, 1fr);
-      gap: var(--space-xs);
-    }
 
-    .metric-value {
-      font-size: 1.125rem;
-    }
-
-    .metric-label {
-      font-size: 0.4375rem;
-    }
-
-    .metric-divider:nth-child(4),
-    .metric-divider:nth-child(6),
-    .metric-divider:nth-child(8) {
-      display: none;
-    }
 
     .modules-row {
       grid-template-columns: 1fr;
@@ -1401,20 +1214,26 @@ const { projects, posts, papersCount = 0, portfolioCount = 0, blogCount = 0, tut
     overflow: hidden;
   }
 
-  .monitor-signal {
-    flex-shrink: 0;
-  }
-
-  .hero-monitor {
-    position: relative;
-    overflow: hidden;
-    flex: 1;
-    min-height: 200px;
-  }
-
   /* Signal active animation */
   .signal-active {
     animation: signal-pulse 1.5s ease-in-out infinite;
+  }
+
+  .terminal-drawer summary {
+    cursor: pointer;
+    padding: var(--space-sm) var(--space-md);
+    min-height: 44px;
+    align-content: center;
+    font: 600 0.875rem var(--font-mono);
+    color: var(--lab-text-primary);
+    background: var(--lab-bg-elevated);
+    border: 1px solid var(--panel-border);
+    border-radius: var(--radius-sm);
+  }
+
+  .terminal-drawer summary:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -3px;
   }
 
   /* Enhanced monitor responsive */
@@ -1454,13 +1273,6 @@ const { projects, posts, papersCount = 0, portfolioCount = 0, blogCount = 0, tut
       width: 4px;
     }
 
-    .monitor-signal {
-      order: 1;
-    }
 
-    .hero-monitor {
-      order: 2;
-      min-height: 180px;
-    }
   }
 </style>

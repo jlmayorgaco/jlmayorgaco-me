@@ -1,19 +1,30 @@
-# Personal Research & Engineering Hub
+# JLMT LAB
 
-Welcome to my personal brand engine. This repository is more than just a website; it's a **self-curating R&D pipeline** designed to bridge the gap between Senior Web Engineering and Advanced Control Systems Research.
+Jorge Luis Mayorga Taborda’s research and engineering portfolio connects work in distributed control, robotics, embedded systems and power-system estimation. The main display pairs a sample from OpenFreqBench with the project and its benchmark paper. The academic archive, engineering portfolio and two CV views provide entry points for research collaborators and engineering teams.
 
-## 🤖 The Architecture
-This project automates the "Literature Review to Publication" loop:
-- **Fetch:** Automated daily scans of ArXiv & IEEE for MAS, FPGA, and Power Systems papers.
-- **Synthesize:** AI-powered summarization (Gemini 1.5 Flash) for high-signal technical insights.
-- **Curate:** Telegram-integrated feedback loop for human-in-the-loop expert commentary.
-- **Publish:** Zero-friction deployment to my Astro-based site via GitHub Actions.
+The documented research goal is a 2027 PhD in Japan focused on distributed control, graph LQR and multi-agent robotics.
 
-## 🛠 Tech Stack
-- **Frontend:** Astro (SSG) + Tailwind CSS + TypeScript.
-- **Automation:** Python 3.12 + GitHub Actions (CRON).
-- **Intelligence:** Google Gemini API (LLM).
-- **Hosting:** Cloudflare Pages (Edge Delivery).
+## Run locally
 
----
-*Targeting PhD 2027: Distributed Control, Graph LQR, and Multi-Agent Robotics in Japan.*
+Use Node.js 22.12 or later and npm.
+
+```sh
+npm ci
+npm run dev
+```
+
+Run `npm run build` to generate the static site in `dist/`, then `npm run preview` to serve that build locally. Run `npm run test:bot` for the bot test suite.
+
+## Where to make changes
+
+| Area | Source |
+| --- | --- |
+| Projects, papers, lab notes, blog posts and tutorials | [Content collections](src/content/) and [schemas](src/content.config.ts) |
+| Routes and page structure | [Astro pages](src/pages/) and [layouts](src/layouts/) |
+| Homepage modules and experiment display | [Home components](src/components/home/) |
+| Dashboard samples and configuration | [Data files](src/data/datalab/) and [module registry](src/lib/datalab/registry.ts) |
+| Site identity, navigation and contact links | [Site configuration](src/lib/config.ts) |
+| Design tokens and industrial panel styles | [Styles](src/styles/) and [design brief](AGENTS.md) |
+| Literature curation | [TypeScript bot](scripts/bot/) and [pipeline](src/lib/pipeline/) |
+
+Astro builds the portfolio pages from the collections. React handles the interactive terminal and Data Lab. The curation bot uses Gemini and Telegram for classification, editorial review and drafting. Its deployment is configured separately in the [bot workflow](.github/workflows/bot.yml).

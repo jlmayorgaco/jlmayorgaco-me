@@ -79,7 +79,10 @@ const papers = defineCollection({
     abstract: z.string(),
     pdf: z.string().url().optional(),
     slides: z.string().url().optional(),
-    doi: z.string().optional(),
+    doi: z.string().trim()
+      .regex(/^(?:https?:\/\/(?:dx\.)?doi\.org\/)?10\.\d{4,9}\/\S+$/i)
+      .transform(value => 'https://doi.org/' + value.replace(/^https?:\/\/(?:dx\.)?doi\.org\//i, ''))
+      .optional(),
     status: z.enum(['published', 'under-review', 'preprint']).default('published'),
     featured: z.boolean().default(false),
   }),

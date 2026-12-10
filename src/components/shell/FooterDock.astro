@@ -1,5 +1,5 @@
 ---
-import { SITE_TITLE, SITE_DESCRIPTION, NAV_ITEMS, NAV_SECONDARY, SOCIAL_LINKS } from '../../lib/config';
+import { CONTACT, SITE_TITLE, SITE_DESCRIPTION, NAV_ITEMS, NAV_SECONDARY, SOCIAL_LINKS } from '../../lib/config';
 import Icon from '../ui/Icon.astro';
 
 const currentYear = new Date().getFullYear();
@@ -31,10 +31,6 @@ const currentPath = Astro.url.pathname;
 
         <!-- Quick Stats -->
         <div class="footer-stats">
-          <div class="stat-item">
-            <span class="stat-label">Uptime</span>
-            <span class="stat-value">99.9%</span>
-          </div>
           <div class="stat-item">
             <span class="stat-label">Mode</span>
             <span class="stat-value">Research</span>
@@ -95,19 +91,19 @@ const currentPath = Astro.url.pathname;
             <a
               href={social.href}
               class="social-link"
-              target="_blank"
-              rel="noopener noreferrer"
+              target={social.external ? "_blank" : undefined}
+              rel={social.external ? "noopener noreferrer" : undefined}
               aria-label={social.label}
             >
-              <Icon name={social.icon} size={16} />
+              <Icon name={social.brand === "email" ? "mail" : social.brand} size={16} />
               <span class="social-label">{social.label}</span>
             </a>
           ))}
         </div>
 
         <div class="contact-info">
-          <a href="mailto:hello@jlmayorga.co" class="contact-link">
-            hello@jlmayorga.co
+          <a href={"mailto:" + CONTACT.email} class="contact-link">
+            {CONTACT.email}
           </a>
         </div>
       </div>

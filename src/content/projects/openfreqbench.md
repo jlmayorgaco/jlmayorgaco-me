@@ -8,7 +8,7 @@ stack: ["Python", "Signal Processing", "ML Estimators", "Numerical Simulation"]
 featured: true
 order: 1
 links:
-  repo: "https://github.com/jlmayorga/openfreqbench"
+  repo: "https://github.com/jlmayorgaco/py-power-systems-frequency-estimator-open-bench"
 roadmap:
   completion: 80
   current_phase: "Validation"

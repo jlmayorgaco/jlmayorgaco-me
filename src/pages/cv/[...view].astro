@@ -1,11 +1,25 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Icon from '../components/ui/Icon.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/ui/Icon.astro';
 
-const cvVersion = Astro.url.searchParams.get('v') || 'engineering';
+import { CONTACT, SITE_URL } from '../../lib/config';
+
+export function getStaticPaths() {
+  return [
+    { params: { view: undefined }, props: { cvVersion: 'engineering' } },
+    { params: { view: 'research' }, props: { cvVersion: 'research' } },
+  ];
+}
+
+const { cvVersion } = Astro.props;
 ---
 
-<BaseLayout title="CV" description="Curriculum Vitae - José Luis Mayorga">
+<BaseLayout title={cvVersion === 'research' ? 'Research CV' : 'Engineering CV'} description="Curriculum Vitae - Jorge Luis Mayorga Taborda">
+  <script is:inline>
+    if (new URLSearchParams(location.search).get('v') === 'research' && !location.pathname.includes('/research')) {
+      location.replace('/cv/research/' + location.hash);
+    }
+  </script>
   <div class="cv-page">
     <div class="cv-header-bar">
       <div class="bar-screws">
@@ -14,11 +28,11 @@ const cvVersion = Astro.url.searchParams.get('v') || 'engineering';
       </div>
       <div class="bar-label">CURRICULUM_VITAE</div>
       <div class="bar-actions">
-        <a href="/cv?v=engineering" class={`version-btn ${cvVersion === 'engineering' ? 'active' : ''}`}>Engineering</a>
-        <a href="/cv?v=research" class={`version-btn ${cvVersion === 'research' ? 'active' : ''}`}>Research</a>
+        <a href="/cv/" aria-current={cvVersion === 'engineering' ? 'page' : undefined} class={`version-btn ${cvVersion === 'engineering' ? 'active' : ''}`}>Engineering</a>
+        <a href="/cv/research/" aria-current={cvVersion === 'research' ? 'page' : undefined} class={`version-btn ${cvVersion === 'research' ? 'active' : ''}`}>Research</a>
         <button onclick="window.print()" class="print-btn">
           <Icon name="file" size={14} />
-          Download PDF
+          Print / Save PDF
         </button>
       </div>
     </div>
@@ -26,7 +40,7 @@ const cvVersion = Astro.url.searchParams.get('v') || 'engineering';
     <div class="cv-content">
       <header class="cv-intro">
         <div class="cv-identity">
-          <h1 class="cv-name">José Luis Mayorga</h1>
+          <h1 class="cv-name">Jorge Luis Mayorga Taborda</h1>
           <p class="cv-title">Research Engineer + Full-Stack Developer</p>
           <p class="cv-focus">
             <span class="focus-tag">robotics</span>
@@ -38,15 +52,15 @@ const cvVersion = Astro.url.searchParams.get('v') || 'engineering';
         <div class="cv-contact">
           <div class="contact-item">
             <Icon name="mail" size={12} />
-            <span>hello@jlmayorga.co</span>
+            <a href={"mailto:" + CONTACT.email}>{CONTACT.email}</a>
           </div>
           <div class="contact-item">
             <Icon name="globe" size={12} />
-            <span>jlmayorga.co</span>
+            <a href={SITE_URL}>jlmayorga.co</a>
           </div>
           <div class="contact-item">
             <Icon name="github" size={12} />
-            <span>github.com/jlmayorga</span>
+            <a href={CONTACT.github}>GitHub · jlmayorgaco</a>
           </div>
         </div>
       </header>

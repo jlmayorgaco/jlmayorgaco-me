@@ -3,10 +3,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionTitle from '../components/ui/SectionTitle.astro';
 import Button from '../components/ui/Button.astro';
 import Icon from '../components/ui/Icon.astro';
-import { SOCIAL_LINKS } from '../lib/config';
+import { CONTACT } from '../lib/config';
 ---
 
-<BaseLayout title="Contact" description="Get in touch with José Luis Mayorga">
+<BaseLayout title="Contact" description="Research collaborations and engineering inquiries for Jorge Luis Mayorga Taborda">
   <div class="contact-page">
     <header class="contact-header">
       <SectionTitle as="h1">Contact</SectionTitle>
@@ -29,7 +29,7 @@ import { SOCIAL_LINKS } from '../lib/config';
           <div class="module-content">
             <h3>Email</h3>
             <p>For general inquiries and collaborations</p>
-            <a href="mailto:hello@jlmayorga.co" class="contact-link">hello@jlmayorga.co</a>
+            <a href={"mailto:" + CONTACT.email} class="contact-link">{CONTACT.email}</a>
           </div>
           <div class="module-footer">
             <div class="footer-screws">
@@ -49,8 +49,8 @@ import { SOCIAL_LINKS } from '../lib/config';
           <div class="module-content">
             <h3>GitHub</h3>
             <p>Check out my projects and contributions</p>
-            <a href="https://github.com/jlmayorga" target="_blank" rel="noopener noreferrer" class="contact-link">
-              @jlmayorga ↗
+            <a href={CONTACT.github} target="_blank" rel="noopener noreferrer" class="contact-link">
+              @jlmayorgaco ↗
             </a>
           </div>
           <div class="module-footer">
@@ -71,7 +71,7 @@ import { SOCIAL_LINKS } from '../lib/config';
           <div class="module-content">
             <h3>LinkedIn</h3>
             <p>Professional network and career history</p>
-            <a href="https://linkedin.com/in/jlmayorga" target="_blank" rel="noopener noreferrer" class="contact-link">
+            <a href={CONTACT.linkedin} target="_blank" rel="noopener noreferrer" class="contact-link">
               Connect ↗
             </a>
           </div>
@@ -96,8 +96,9 @@ import { SOCIAL_LINKS } from '../lib/config';
     </section>
 
     <section class="contact-section">
-      <h2>Send a Message</h2>
-      <form class="contact-form" action="mailto:hello@jlmayorga.co" method="post" enctype="text/plain">
+      <h2>Write to Jorge</h2>
+      <p class="draft-note">Review and send your message in your email app.</p>
+      <form class="contact-form" action={"mailto:" + CONTACT.email} method="post" enctype="text/plain">
         <div class="form-panel">
           <div class="panel-header">
             <div class="panel-label">MESSAGE_SYSTEM</div>
@@ -107,22 +108,22 @@ import { SOCIAL_LINKS } from '../lib/config';
           </div>
           <div class="panel-content">
             <div class="form-group">
-              <label for="name">Node Identifier</label>
-              <input type="text" id="name" name="name" required />
+              <label for="name">Your name</label>
+              <input type="text" id="name" name="name" autocomplete="name" required />
             </div>
             
             <div class="form-group">
-              <label for="email">Return Address</label>
-              <input type="email" id="email" name="email" required />
+              <label for="email">Your email</label>
+              <input type="email" id="email" name="email" autocomplete="email" required />
             </div>
             
             <div class="form-group">
-              <label for="message">Data Payload</label>
+              <label for="message">Message</label>
               <textarea id="message" name="message" rows="5" required></textarea>
             </div>
           </div>
           <div class="panel-footer">
-            <Button variant="primary" type="submit">Transmit</Button>
+            <Button variant="primary" type="submit">Open email draft</Button>
           </div>
         </div>
       </form>
@@ -130,7 +131,22 @@ import { SOCIAL_LINKS } from '../lib/config';
   </div>
 </BaseLayout>
 
+<script>
+  const form = document.querySelector<HTMLFormElement>('.contact-form');
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const fields = new FormData(form);
+    const subject = 'JLMT Lab inquiry from ' + fields.get('name');
+    const body = fields.get('message') + '\n\n' + fields.get('name') + '\n' + fields.get('email');
+    window.location.href = form.action + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  });
+</script>
+
 <style>
+  .draft-note { color: var(--lab-text-secondary); margin-bottom: var(--space-md); }
+  .contact-module { min-width: 0; }
+  .contact-link { overflow-wrap: anywhere; }
+
   .contact-page {
     max-width: var(--container-lg);
     margin: 0 auto;
@@ -349,7 +365,7 @@ import { SOCIAL_LINKS } from '../lib/config';
     background: var(--lab-bg-dark);
     border: 1px solid var(--panel-border);
     border-radius: var(--radius-md);
-    color: var(--lab-text-on-dark);
+    color: var(--lab-text-primary);
     font-family: var(--font-mono);
     font-size: 0.875rem;
     transition: border-color 0.2s ease;

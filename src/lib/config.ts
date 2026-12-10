@@ -66,21 +66,27 @@ export type SocialLink = {
   external?: boolean;
 };
 
+export const CONTACT = {
+  email: 'jl.mayorga.co+me@gmail.com',
+  github: 'https://github.com/jlmayorgaco',
+  linkedin: 'https://www.linkedin.com/in/jorge-luis-mayorga-taborda-a33a16102/',
+} as const;
+
 export const SOCIAL_LINKS: readonly SocialLink[] = [
   {
     label: 'Email',
-    href: 'mailto:jl.mayorga.co+me@gmail.com',
+    href: `mailto:${CONTACT.email}`,
     brand: 'email',
   },
   {
     label: 'LinkedIn',
-    href: 'https://www.linkedin.com/in/jorge-luis-mayorga-taborda-a33a16102/',
+    href: CONTACT.linkedin,
     brand: 'linkedin',
     external: true,
   },
   {
     label: 'GitHub',
-    href: 'https://github.com/jlmayorgaco',
+    href: CONTACT.github,
     brand: 'github',
     external: true,
   },

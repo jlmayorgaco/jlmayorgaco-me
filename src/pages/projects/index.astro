@@ -19,10 +19,10 @@ const allTags = [...new Set(projects.flatMap(p => p.data.tags || []))].sort();
     </p>
   </div>
 
-  <div class="project-filters">
-    <button class="filter-btn active" data-filter="all">All</button>
+  <div class="project-filters" role="group" aria-label="Filter projects by topic">
+    <button class="filter-btn active" aria-pressed="true" data-filter="all">All</button>
     {allTags.map(tag => (
-      <button class="filter-btn" data-filter={tag}>{tag}</button>
+      <button class="filter-btn" aria-pressed="false" data-filter={tag}>{tag}</button>
     ))}
   </div>
 
@@ -82,16 +82,14 @@ const allTags = [...new Set(projects.flatMap(p => p.data.tags || []))].sort();
     btn.addEventListener('click', () => {
       const filter = btn.getAttribute('data-filter');
       
-      filterBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+      filterBtns.forEach(b => {
+        b.classList.toggle('active', b === btn);
+        b.setAttribute('aria-pressed', String(b === btn));
+      });
 
       projectCards.forEach(card => {
         const tags = card.getAttribute('data-tags')?.split(',') || [];
-        if (filter === 'all' || tags.includes(filter)) {
-          (card as HTMLElement).style.display = 'block';
-        } else {
-          (card as HTMLElement).style.display = 'none';
-        }
+        (card as HTMLElement).hidden = filter !== 'all' && !tags.includes(filter ?? '');
       });
     });
   });

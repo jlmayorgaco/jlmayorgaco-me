@@ -10,6 +10,7 @@ import { defineConfig } from 'astro/config';
 
 export default defineConfig({
 	site: 'https://jlmayorga.com.co',
+	redirects: { '/papers/distributed-control': '/papers/' },
 	integrations: [
 		mdx(), 
 		react(), 

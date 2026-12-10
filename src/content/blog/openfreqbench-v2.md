@@ -45,4 +45,4 @@ EKF variants showing best robustness to noise. Neural network approach promising
 - Koopman operator methods comparison
 - Web interface for scenario configuration
 
-Code: github.com/jlmayorga/openfreqbench
+[OpenFreqBench source code](https://github.com/jlmayorgaco/py-power-systems-frequency-estimator-open-bench)

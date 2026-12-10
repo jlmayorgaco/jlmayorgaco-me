@@ -30,7 +30,6 @@ export interface TerminalContact {
   email: string;
   github: string;
   linkedin: string;
-  twitter: string;
 }
 
 export interface TerminalProfile {

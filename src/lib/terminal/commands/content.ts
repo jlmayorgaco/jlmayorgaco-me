@@ -58,7 +58,7 @@ const contactCommand: CommandDefinition = {
   description: 'Contact information',
   category: 'content',
   execute: (_, data) => ({
-    output: `Contact Information\n${TERMINAL_DIVIDER}\nEmail:    ${data.contact.email}\nGitHub:   ${data.contact.github}\nLinkedIn: ${data.contact.linkedin}\nTwitter:  ${data.contact.twitter}\n\nAvailable for research collaborations and consulting.`,
+    output: `Contact Information\n${TERMINAL_DIVIDER}\nEmail:    ${data.contact.email}\nGitHub:   ${data.contact.github}\nLinkedIn: ${data.contact.linkedin}\n\nAvailable for research collaborations and consulting.`,
     uiAction: { type: 'scroll', id: 'contact' },
   }),
 };

@@ -1,10 +1,12 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
 import { calculateReadingTime, formatReadingTime } from '../../lib/readingTime';
 import Icon from '../ui/Icon.astro';
 
-// Get latest research posts
-const posts = await getCollection('research');
+interface Props { papers: CollectionEntry<'papers'>[] }
+const { papers } = Astro.props;
+
+const posts = await getCollection('blog');
 const recentPosts = posts
   .filter(p => !p.data.draft)
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
@@ -15,8 +17,7 @@ const recentPosts = posts
   }));
 
 // Get latest papers
-const papers = await getCollection('papers');
-const recentPapers = papers
+const recentPapers = [...papers]
   .sort((a, b) => b.data.year - a.data.year)
   .slice(0, 3);
 ---
@@ -25,8 +26,8 @@ const recentPapers = papers
   <!-- Latest Posts -->
   <div class="preview-column">
     <div class="column-header">
-      <span class="label-tag">LATEST NOTES</span>
-      <a href="/research" class="view-all">
+      <span class="label-tag">LATEST BLOG POSTS</span>
+      <a href="/blog/" class="view-all">
         View Archive
         <Icon name="arrow" size={12} />
       </a>
@@ -45,11 +46,11 @@ const recentPapers = papers
             </span>
           </div>
           <h3 class="post-title">
-            <a href={`/research/${post.id}`}>{post.data.title}</a>
+            <a href={`/blog/${post.id}`}>{post.data.title}</a>
           </h3>
-          <p class="post-excerpt">{post.data.excerpt}</p>
+          <p class="post-excerpt">{post.data.description}</p>
           <div class="post-tags">
-            {post.data.tags.slice(0, 3).map(tag => (
+            {post.data.tags?.slice(0, 3).map(tag => (
               <span class="tag">{tag}</span>
             ))}
           </div>
@@ -76,7 +77,7 @@ const recentPapers = papers
             <a href={`/papers/${paper.id}`}>{paper.data.title}</a>
           </h3>
           <div class="paper-venue">{paper.data.venue}</div>
-          <div class="paper-status status-{paper.data.status}">
+          <div class={`paper-status status-${paper.data.status}`}>
             {paper.data.status}
           </div>
         </article>

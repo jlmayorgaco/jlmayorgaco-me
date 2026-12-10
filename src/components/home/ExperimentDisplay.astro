@@ -1,0 +1,89 @@
+---
+import snapshot from '../../data/datalab/openfreqbench.json';
+
+const samples = snapshot.waveform.data;
+const first = samples[0].t;
+const duration = samples[samples.length - 1].t - first;
+const peak = Math.max(1, ...samples.map(({ v }) => Math.abs(v)));
+const points = samples.map(({ t, v }) =>
+  `${(t - first) / duration * 600},${60 - v / peak * 48}`
+).join(' ');
+---
+
+<section class="experiment" aria-labelledby="experiment-title">
+  <div>
+    <h2 id="experiment-title">{snapshot.title}</h2>
+    <p>Comparing frequency estimators for low-inertia power grids.</p>
+  </div>
+  <figure class="experiment__trace">
+    <figcaption>
+      <span>Sample waveform</span>
+      <span>{snapshot.waveform.sample_rate.toLocaleString('en-US')} samples/s</span>
+    </figcaption>
+    <svg viewBox="0 0 600 120" preserveAspectRatio="none" role="img"
+      aria-label={`Example signal with ${samples.length} samples over ${duration * 1000} milliseconds`}>
+      <line x1="0" y1="60" x2="600" y2="60" />
+      <polyline {points} fill="none" vector-effect="non-scaling-stroke" />
+    </svg>
+    <div class="experiment__axis" aria-hidden="true">
+      <span>{first * 1000} ms</span><span>{samples[samples.length - 1].t * 1000} ms</span>
+    </div>
+  </figure>
+  <div class="experiment__links">
+    <a href="/projects/openfreqbench/">Explore the project <span aria-hidden="true">→</span></a>
+    <a href="/papers/sgsma-2026-benchmarking/">Read the benchmark paper</a>
+  </div>
+</section>
+
+<style>
+  .experiment {
+    display: grid;
+    align-content: space-between;
+    flex: 1;
+    gap: var(--space-lg);
+    padding: clamp(1rem, 2.2vw, 2rem);
+    background: var(--screen-bg);
+    color: #edf5f2;
+    border-radius: var(--radius-md);
+  }
+  h2 { font: 700 clamp(1.65rem, 3.2vw, 3rem)/1.05 var(--font-display); color: inherit; }
+  p { max-width: 47ch; margin-top: var(--space-sm); color: #cad7d3; line-height: 1.5; }
+  .experiment__trace { margin: 0; }
+  figcaption, .experiment__axis {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    font: 0.75rem/1.5 var(--font-mono);
+    color: #b9ceca;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: clamp(5.5rem, 10vw, 8rem);
+    margin: var(--space-xs) 0;
+    background-image: linear-gradient(to right, #40545266 1px, transparent 1px),
+      linear-gradient(to bottom, #40545266 1px, transparent 1px);
+    background-size: 10% 25%;
+  }
+  line { stroke: #819c96; stroke-dasharray: 3 5; }
+  polyline { stroke: var(--accent-cyan); stroke-width: 2.5; stroke-linejoin: round; }
+  .experiment__links { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); }
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    min-height: 44px;
+    color: #edf5f2;
+    font: 600 0.875rem var(--font-mono);
+    text-underline-offset: 0.25em;
+  }
+  a:first-child {
+    padding: 0 var(--space-md);
+    background: var(--accent-cyan);
+    border-radius: var(--radius-sm);
+    color: var(--screen-bg);
+    text-decoration: none;
+  }
+  a:hover { text-decoration: underline; }
+  a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+</style>

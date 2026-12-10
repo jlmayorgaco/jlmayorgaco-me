@@ -4,9 +4,10 @@ interface Props {
   variant?: 'primary' | 'secondary' | 'ghost';
   size?: 'sm' | 'md' | 'lg';
   disabled?: boolean;
+  type?: 'button' | 'submit' | 'reset';
 }
 
-const { href, variant = 'primary', size = 'md', disabled = false } = Astro.props;
+const { href, variant = 'primary', size = 'md', disabled = false, type } = Astro.props;
 
 const Tag = href ? 'a' : 'button';
 ---
@@ -16,7 +17,7 @@ const Tag = href ? 'a' : 'button';
     <slot />
   </a>
 ) : (
-  <button class:list={['btn', `btn-${variant}`, `btn-${size}`, { disabled }]} disabled={disabled}>
+  <button {type} class:list={['btn', `btn-${variant}`, `btn-${size}`, { disabled }]} disabled={disabled}>
     <slot />
   </button>
 )}

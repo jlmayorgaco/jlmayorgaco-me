@@ -1,11 +1,24 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import type { DashboardModule, LabStatus, LabMode } from '../../lib/datalab/types';
 
 interface DataLabTopBarProps {
   activeModule: DashboardModule | null | undefined;
   status: LabStatus;
   mode: LabMode;
+}
+
+function LocalClock() {
+  const [time, setTime] = useState('--:--:--');
+  useEffect(() => {
+    const formatter = new Intl.DateTimeFormat('en-GB', { timeStyle: 'medium' });
+    const tick = () => setTime(formatter.format(new Date()));
+    tick();
+    const timer = window.setInterval(tick, 1000);
+    return () => window.clearInterval(timer);
+  }, []);
+  return <span className="topbar-timestamp" aria-label={'Local time ' + time}>{time}</span>;
 }
 
 export default function DataLabTopBar({ 
@@ -57,9 +70,7 @@ export default function DataLabTopBar({
       </div>
 
       <div className="topbar-right">
-        <span className="topbar-timestamp">
-          {new Date().toLocaleTimeString('en-US', { hour12: false })}
-        </span>
+        <LocalClock />
       </div>
     </header>
   );

@@ -1,5 +1,6 @@
 ---
 import {
+  CONTACT,
   SITE_TITLE,
   SITE_DESCRIPTION,
   SITE_URL,
@@ -84,8 +85,8 @@ const {
   alternateLanguages = [],
 
   socialProfiles = [
-    'https://github.com/jlmayorgaco',
-    'https://www.linkedin.com/in/jlmayorga',
+    CONTACT.github,
+    CONTACT.linkedin,
   ],
 } = Astro.props;
 
@@ -219,6 +220,9 @@ const structuredData = {
   ]),
 };
 ---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
 
 <!-- Core -->
 <title>{pageTitle}</title>

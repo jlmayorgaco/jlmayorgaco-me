@@ -19,13 +19,13 @@ const schemaOrg = {
   "@context": "https://schema.org",
   "@type": "ScholarlyArticle",
   "headline": data.title,
-  "datePublished": `${data.year}-01-01`,
+  "datePublished": String(data.year),
   "author": data.authors.map(author => ({ "@type": "Person", "name": author })),
   "description": data.abstract,
-  "url": `https://jlmayorga.com.co/papers/${paper.id}`,
-  "doi": data.doi,
-  "publication": {
-    "@type": "PublicationEvent",
+  "url": new URL(Astro.url.pathname, Astro.site).href,
+  "identifier": data.doi,
+  "isPartOf": {
+    "@type": "CreativeWork",
     "name": data.venue
   }
 };
