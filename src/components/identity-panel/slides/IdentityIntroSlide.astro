@@ -127,56 +127,61 @@ const getSocialIcon = (brand?: IdentityPanelSocialBrand | string): string =>
     <p class="identity-tagline">{tagline}</p>
   </div>
 
-  {focusItems.length > 0 && (
-    <div class="identity-focus-list" aria-label="Focus areas">
-      {focusItems.map((item) => <span class="identity-pill">{item}</span>)}
-    </div>
-  )}
-
-  {quickFacts.length > 0 && (
-    <div class="identity-facts">
-      {quickFacts.map((fact) => (
-        <div class="fact-item">
-          <div class="fact-head">
-            {getFactIcon(fact.icon) && (
-              <span class="fact-icon" set:html={getFactIcon(fact.icon)}></span>
-            )}
-            <span class="fact-label">{fact.label}</span>
-          </div>
-
-          <div class="fact-value-row">
-            <span class="fact-value">{fact.value}</span>
-          </div>
+  <details class="identity-background" open>
+    <summary>Profile details</summary>
+    <div class="identity-background__body">
+      {focusItems.length > 0 && (
+        <div class="identity-focus-list" aria-label="Focus areas">
+          {focusItems.map((item) => <span class="identity-pill">{item}</span>)}
         </div>
-      ))}
+      )}
+
+      {quickFacts.length > 0 && (
+        <div class="identity-facts">
+          {quickFacts.map((fact) => (
+            <div class="fact-item">
+              <div class="fact-head">
+                {getFactIcon(fact.icon) && (
+                  <span class="fact-icon" set:html={getFactIcon(fact.icon)}></span>
+                )}
+                <span class="fact-label">{fact.label}</span>
+              </div>
+
+              <div class="fact-value-row">
+                <span class="fact-value">{fact.value}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      <slot />
+
+      {socialLinks.length > 0 && (
+        <div class="identity-social" aria-label="Social links">
+          {socialLinks.map((item) => {
+            const openExternally = isExternalUrl(item.href);
+
+            return (
+              <a
+                href={item.href}
+                class:list={['social-link', `social-link--${item.brand}`]}
+                target={openExternally ? '_blank' : undefined}
+                rel={openExternally ? 'noreferrer noopener' : undefined}
+                aria-label={item.label}
+              >
+                <span
+                  class="social-link__icon"
+                  aria-hidden="true"
+                  set:html={getSocialIcon(item.brand)}
+                ></span>
+              </a>
+            );
+          })}
+        </div>
+      )}
     </div>
-  )}
-
-  <slot />
-
-  {socialLinks.length > 0 && (
-    <div class="identity-social" aria-label="Social links">
-      {socialLinks.map((item) => {
-        const openExternally = isExternalUrl(item.href);
-
-        return (
-          <a
-            href={item.href}
-            class:list={['social-link', `social-link--${item.brand}`]}
-            target={openExternally ? '_blank' : undefined}
-            rel={openExternally ? 'noreferrer noopener' : undefined}
-            aria-label={item.label}
-          >
-            <span
-              class="social-link__icon"
-              aria-hidden="true"
-              set:html={getSocialIcon(item.brand)}
-            ></span>
-          </a>
-        );
-      })}
-    </div>
-  )}
+  </details>
 
   {actions.length > 0 && (
     <div class="identity-ctas">
@@ -186,6 +191,7 @@ const getSocialIcon = (brand?: IdentityPanelSocialBrand | string): string =>
 
         return (
           <a
+            id={action.href === '/contact' ? 'contact' : undefined}
             href={action.href}
             class:list={[
               'identity-cta',

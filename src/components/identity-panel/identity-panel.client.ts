@@ -140,6 +140,8 @@ class IdentityPanelController {
   }
 
   private bindEvents(): void {
+    this.root.addEventListener('identity:next', () => this.goToNext());
+
     this.triggers.forEach((trigger, index) => {
       trigger.addEventListener('click', () => {
         this.setActiveSlide(index, { moveFocus: false });
@@ -319,6 +321,13 @@ const initIdentityPanels = (): void => {
 
     root.dataset.identityPanelReady = 'true';
     new IdentityPanelController(elements);
+    const background = root.querySelector<HTMLDetailsElement>('.identity-background');
+    if (background) {
+      const compact = window.matchMedia('(max-width: 700px)');
+      const syncBackground = () => { background.open = !compact.matches; };
+      syncBackground();
+      compact.addEventListener('change', syncBackground);
+    }
 
     root.querySelectorAll<HTMLElement>(EGG_GAME_SELECTOR).forEach((gameRoot) => {
       if (gameRoot.dataset.eggGameReady === 'true') {

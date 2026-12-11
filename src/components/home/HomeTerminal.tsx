@@ -14,8 +14,8 @@ interface Props {
 const BOOT_SEQUENCE: HistoryEntry[] = [
   { type: 'output', content: '// SYSTEM BOOT' },
   { type: 'output', content: '$ whoami' },
-  { type: 'output', content: 'Jorge Luis Mayorga' },
-  { type: 'output', content: 'Research Engineer - Robotics & Control Systems' },
+  { type: 'output', content: 'Jorge Luis Mayorga Taborda' },
+  { type: 'output', content: 'Software engineer | Robotics & control research' },
   { type: 'output', content: '' },
   { type: 'output', content: '$ cat status.txt' },
   { type: 'output', content: '→ Available for collaborations' },
@@ -200,6 +200,7 @@ export default function HomeTerminal({ data }: Props) {
 
         <div
           className="terminal-output"
+          data-boot-screen={history === BOOT_SEQUENCE || undefined}
           ref={outputRef}
           role="log"
           aria-live="polite"

@@ -3,6 +3,9 @@ import type { CollectionEntry } from 'astro:content';
 import type { TerminalData } from '../../lib/terminal/terminalTypes';
 import Icon from '../ui/Icon.astro';
 import HomeTerminal from './HomeTerminal';
+import IdentityPanel from '../identity-panel/IdentityPanel.astro';
+import { identityPanelData } from '../identity-panel/identity-panel.data';
+import SystemMetricsStrip from '../ui/SystemMetricsStrip.astro';
 import ExperimentDisplay from './ExperimentDisplay.astro';
 import { DASHBOARDS } from '../../lib/datalab/registry';
 
@@ -27,14 +30,10 @@ const modules = [
 <div class="lab-board stagger-in">
   <!-- Row 1: Main Hero Area -->
   <div class="board-row main-row">
-    <section class="intro" aria-labelledby="name">
-      <p class="discipline">Software engineering · Control systems</p>
-      <h1 id="name">Jorge Luis <br/>Mayorga Taborda</h1>
-      <p>I build data-intensive software and design experiments to measure how control algorithms behave under disturbances.</p>
-      <nav aria-label="About Jorge"><a href="/cv/">View CV</a><a id="contact" href="/contact/">Get in touch</a></nav>
-    </section>
-    <!-- Center: Main Monitor/Hero (ENHANCED) -->
-    <div class="panel monitor-panel monitor-enhanced-frame panel-reveal-delay-1">
+    <aside class="identity-bay" aria-label="Jorge's identity panel">
+      <IdentityPanel data={identityPanelData} />
+    </aside>
+    <section id="terminal" class="panel monitor-panel monitor-enhanced-frame" aria-label="Command station">
       <!-- Hardware mounts / corner decorations -->
       <div class="monitor-mounts">
         <span class="mount mount-tl"></span>
@@ -45,7 +44,8 @@ const modules = [
       
       <div class="panel-header monitor-header">
         <div class="header-left">
-          <span class="label-tag">FEATURED EXPERIMENT</span>
+          <span class="label-tag">MAIN DISPLAY</span>
+          <a class="experiment-shortcut" href="#experiment-title">OpenFreqBench ↓</a>
         </div>
         <div class="panel-leds">
           <span class="led led-green led-pulse" title="System Active"></span>
@@ -55,15 +55,14 @@ const modules = [
       </div>
       
       <div class="panel-content monitor-content">
-        <ExperimentDisplay />
-        <details class="terminal-drawer">
-          <summary>Command terminal</summary>
-          <HomeTerminal client:visible data={terminalData} />
-        </details>
+        <HomeTerminal client:load data={terminalData} />
       </div>
-      
+      <SystemMetricsStrip />
+    </section>
+    <div class="panel experiment-bay">
+      <div class="panel-header"><span class="label-tag">FEATURED EXPERIMENT</span></div>
+      <ExperimentDisplay />
     </div>
-
   </div>
 
   <nav class="board-row modules-row" aria-label="Explore the lab">
@@ -141,18 +140,6 @@ const modules = [
 </div>
 
 <style>
-  .intro { align-self:center; display:grid; gap:1rem; padding:clamp(1rem,3vw,3rem); color:var(--lab-text-primary); }
-  .intro h1 { font:700 clamp(2.2rem,3.4vw,3.6rem)/1 var(--font-display); letter-spacing:-.045em; }
-  .intro p { max-width:44ch; line-height:1.55; }
-  .intro p, .intro h1 { margin:0; }
-  .intro .discipline { font:600 .8rem/1.4 var(--font-mono); }
-  .intro nav { display:flex; gap:1.2rem; }
-  .intro a { display:inline-flex; align-items:center; min-height:44px; color:inherit; text-underline-offset:.25em; }
-  @media(max-width: 768px) {
-    .intro { padding:.5rem .25rem 0; gap:.4rem; }
-    .intro h1 { font-size:clamp(1.8rem,7vw,2.5rem); }
-    .intro h1 br { display:none; } .intro h1 br::after { content:' '; }
-  }
   .lab-board {
     display: flex;
     flex-direction: column;
@@ -165,8 +152,25 @@ const modules = [
   }
 
   .main-row {
-    grid-template-columns: minmax(16rem, .78fr) minmax(0, 1.65fr);
+    grid-template-columns: minmax(15rem, .82fr) minmax(0, 1.88fr) minmax(18rem, 1fr);
   }
+  .main-row > * { min-width: 0; }
+  .identity-bay { display: grid; }
+  .experiment-bay { container-type: inline-size; padding-bottom: var(--space-xs); }
+  .experiment-bay :global(.experiment) { flex: 1; margin: var(--space-xs) var(--space-xs) 0; }
+  .monitor-content :global(.terminal-wrapper) { flex: 1; min-width: 0; max-height: none; }
+  .experiment-shortcut { display: none; }
+  @media (max-width: 1024px) {
+    .experiment-shortcut {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.25rem;
+      color: var(--lab-text-primary);
+      font: 600 .75rem var(--font-mono);
+      text-underline-offset: .2em;
+    }
+  }
+  #terminal { scroll-margin-top: 6rem; }
 
   .modules-row {
     grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -784,9 +788,8 @@ const modules = [
 
   /* Responsive */
   @media (max-width: 1024px) {
-    .main-row {
-      grid-template-columns: minmax(0, 1fr);
-    }
+    .main-row { grid-template-columns: minmax(14rem, .72fr) minmax(0, 1.4fr); }
+    .experiment-bay { grid-column: 1 / -1; }
 
     .modules-row {
       grid-template-columns: repeat(2, 1fr);
@@ -1172,21 +1175,15 @@ const modules = [
     animation: signal-pulse 1.5s ease-in-out infinite;
   }
 
-  .terminal-drawer summary {
-    cursor: pointer;
-    padding: var(--space-sm) var(--space-md);
-    min-height: 44px;
-    align-content: center;
-    font: 600 0.875rem var(--font-mono);
-    color: var(--lab-text-primary);
-    background: var(--lab-bg-elevated);
-    border: 1px solid var(--panel-border);
-    border-radius: var(--radius-sm);
-  }
-
-  .terminal-drawer summary:focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: -3px;
+  @media (max-width: 700px) {
+    .main-row { grid-template-columns: minmax(0, 1fr); }
+    .identity-bay :global(.identity-panel__content) { height: auto; max-height: 28rem; }
+    .identity-bay :global(.identity-facts), .identity-bay :global(.identity-ctas) {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .identity-bay :global(.identity-social) { flex-direction: row; flex-wrap: wrap; gap: .45rem; }
+    .identity-bay :global(.identity-social .social-link) { width: 2.5rem; min-height: 2.25rem; }
+    .identity-bay :global(.identity-cta) { min-height: 2.5rem; }
   }
 
   /* Enhanced monitor responsive */

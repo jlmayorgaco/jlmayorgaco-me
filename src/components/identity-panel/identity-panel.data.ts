@@ -47,7 +47,7 @@ const pickBadges = (...labels: string[]): IdentityStackBadge[] =>
 
 export const identityPanelData = {
   intro: {
-    name: 'Jorge L. Mayorga',
+    name: 'Jorge Luis Mayorga Taborda',
     title: 'Software Engineer\nControl & Robotics Researcher',
     tagline:
       'Building real-time systems across software, electronics, robotics, embedded control, and research tooling.',
@@ -59,16 +59,16 @@ export const identityPanelData = {
       'Software',
     ],
     quickFacts: [
-      { label: 'Based', value: 'Bogota, Colombia', icon: 'location' },
-      { label: 'Years of Experience', value: '+9', icon: 'collab' },
-      { label: 'Current', value: 'MSc Robotics', icon: 'current' },
+      { label: 'Based', value: 'Bogotá, Colombia', icon: 'location' },
+      { label: 'Software since', value: '2017', icon: 'collab' },
+      { label: 'Studying', value: 'Robotics at VIU', icon: 'current' },
       { label: 'Mode', value: 'Software + research', icon: 'mode' },
     ],
     socialLinks: SOCIAL_LINKS,
     actions: [
       { href: '/cv', label: 'View CV', icon: 'cv', variant: 'primary' },
       { href: '/projects', label: 'Projects', icon: 'projects', variant: 'secondary' },
-      { href: '/papers', label: 'Scholar', icon: 'scholar', variant: 'secondary' },
+      { href: '/papers', label: 'Publications', icon: 'scholar', variant: 'secondary' },
       { href: '/contact', label: 'Contact', icon: 'contact', variant: 'secondary' },
     ],
   },
@@ -203,7 +203,7 @@ export const identityPanelData = {
   },
 
   poster: {
-    imageSrc: '/images/identity/poster/poster1.png',
+    imageSrc: '/images/identity/poster/poster1.webp',
     imageAlt:
       'Illustrated poster of Jorge working on robotics, electronics, and software',
     eyebrow: 'Poster mode',

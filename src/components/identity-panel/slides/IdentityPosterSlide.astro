@@ -165,4 +165,8 @@ const {
       transform: scale(1);
     }
   }
+  @media (prefers-reduced-motion: reduce) {
+    .crt-image { animation: none; filter: none; opacity: 1; transform: none; }
+    .crt-flicker, .crt-scanline, .crt-overlay { display: none; }
+  }
 </style>

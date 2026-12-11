@@ -137,6 +137,10 @@ export default function VisualCommandHandler({ onOpenHmi, onCloseHmi, onConstruc
         onConstruction?.();
         break;
 
+      case 'flip-panel':
+        document.querySelector('.identity-bay [data-identity-panel]')?.dispatchEvent(new Event('identity:next'));
+        break;
+
       case 'open-hmi':
         onOpenHmi?.();
         break;

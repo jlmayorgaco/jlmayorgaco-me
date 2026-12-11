@@ -1,6 +1,6 @@
 import type { CommandDefinition } from '../commandRegistry';
 import type { UIAction, TerminalData } from '../terminalTypes';
-import { registerCommand } from '../commandRegistry';
+import { registerCommand, TERMINAL_DIVIDER } from '../commandRegistry';
 import { VALID_THEMES, VALID_ACCENTS, VALID_LAYOUTS } from '../../config';
 import { createDivider, createHeader, formatTimestamp, formatPermissions } from '../terminalUtils';
 
@@ -344,10 +344,10 @@ const robotCloseCommand: CommandDefinition = {
 
 const flipPanelCommand: CommandDefinition = {
   aliases: ['flip', 'flip panel', 'rotate'],
-  description: 'Flip the info panel',
+  description: 'Show the next identity panel tab',
   category: 'visual',
   execute: () => ({
-    output: `Flipping panel...\n${TERMINAL_DIVIDER}\n[INFO] Panel rotation initiated\n[INFO] 3D transform active\n\nPanel: FLIPPED`,
+    output: 'Showing the next identity panel tab.',
     uiAction: { type: 'flip-panel' },
   }),
 };

@@ -207,6 +207,18 @@
   scrollbar-color: var(--lab-bg-dark) transparent;
 }
 
+/* The original workbench illustration shares the boot screen with the text.
+   Command results use the bare CRT surface. */
+.terminal-output[data-boot-screen] {
+  background-image: linear-gradient(90deg, #192327 10%, rgba(25, 35, 39, .88) 40%, rgba(25, 35, 39, .12) 82%),
+    url('/images/identity/poster/poster1.webp');
+  background-size: cover;
+  background-position: center, center 52%;
+}
+.terminal-output[data-boot-screen] .terminal-line.output {
+  color: #e0e8e4;
+  text-shadow: 0 1px 3px #101719;
+}
 .terminal-output::-webkit-scrollbar {
   width: 4px;
 }

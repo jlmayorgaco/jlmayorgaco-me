@@ -35,7 +35,7 @@ const paths = [1, 2, 3].map(column => samples.map(([time, ...hz]) =>
   .experiment { display:grid; gap:1rem; padding:clamp(1rem,2vw,2rem); color:#f1f6f3; background:#17292d; border-radius:var(--radius-md); }
   .instrument, figcaption, .axis, .values, .legend { font: .75rem/1.5 var(--font-mono); color:#c5d5d6; }
   .instrument { color:#87e1ce; letter-spacing:.1em; }
-  h2 { font:700 clamp(2rem,4vw,3.6rem)/1.05 var(--font-display); margin:.4rem 0; color:inherit; }
+  h2 { scroll-margin-top: 6rem; font:700 clamp(2rem,4vw,3.6rem)/1.05 var(--font-display); margin:.4rem 0; color:inherit; }
   p { max-width:50ch; line-height:1.5; color:#d4e1df; }
   figure { margin:0; }
   figcaption,.axis,.actions,.legend { display:flex; justify-content:space-between; align-items:center; gap:.5rem; }
@@ -53,4 +53,10 @@ const paths = [1, 2, 3].map(column => samples.map(([time, ...hz]) =>
   .actions a { color:#fff; display:inline-flex; align-items:center; min-height:44px; font-size:.9rem; text-underline-offset:.23em; }
   .actions .primary { color:#102923; background:#83e1cf; padding:.5rem .85rem; border-radius:4px; font-weight:700; text-decoration:none; }
   a:focus-visible { outline:2px solid #fff; outline-offset:2px; }
+  @container (max-width: 26rem) {
+    .experiment { padding: 1rem; }
+    h2 { font-size: clamp(1.5rem, 9cqi, 2.3rem); }
+    figcaption { flex-wrap: wrap; }
+    svg { height: 6rem; }
+  }
 </style>
