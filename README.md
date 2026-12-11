@@ -28,3 +28,9 @@ Run `npm run build` to generate the static site in `dist/`, then `npm run previe
 | Literature curation | [TypeScript bot](scripts/bot/) and [pipeline](src/lib/pipeline/) |
 
 Astro builds the portfolio pages from the collections. React handles the interactive terminal and Data Lab. The curation bot uses Gemini and Telegram for classification, editorial review and drafting. Its deployment is configured separately in the [bot workflow](.github/workflows/bot.yml).
+
+## Public website
+
+Build with `npm ci` and `npm run build`. The production URL defaults to the Vercel site. Set `PUBLIC_SITE_URL` when the custom domain is connected and rebuild to update canonical URLs, RSS, robots.txt and the sitemap.
+
+To refresh the public CVs, build the Fullstack and Robotics/Electronics ATS editions in the career repository, then run `python scripts/sync-public-cv.py ../jlmayorga-cv` here with PyYAML and LuaLaTeX installed. Review the generated `public/cv/` PDFs and the public JSON before publishing. Ordinary site builds use the checked-in public files.

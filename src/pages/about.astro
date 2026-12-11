@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionTitle from '../components/ui/SectionTitle.astro';
+import IdentityPanel from '../components/identity-panel/IdentityPanel.astro';
+import { identityPanelData } from '../components/identity-panel/identity-panel.data';
 import InfoPanel from '../components/ui/InfoPanel.astro';
 ---
 
@@ -14,6 +16,7 @@ import InfoPanel from '../components/ui/InfoPanel.astro';
         working prototypes.
       </p>
     </header>
+    <IdentityPanel data={identityPanelData} />
 
     <section class="about-section">
       <h2>Background</h2>

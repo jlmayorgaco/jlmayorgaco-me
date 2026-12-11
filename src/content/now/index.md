@@ -28,10 +28,7 @@ A frequency analysis benchmarking framework.
 - **Next:** Order PCB revision with improved thermal vias
 
 ### FPGA Kalman Estimator
-Real-time state estimation on Xilinx Zynq.
-- **Status:** Synthesis optimization
-- **Focus:** Resource usage reduction, timing closure
-- **Next:** Integrate with motor controller testbench
+The [VHDL project](/projects/fpga-kalman-estimation/) contains simulation components and GHDL testbenches. Full filter cores remain in the design stage.
 
 ---
 

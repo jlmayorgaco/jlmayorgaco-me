@@ -3,7 +3,6 @@ import {
   CONTACT,
   SITE_TITLE,
   SITE_DESCRIPTION,
-  SITE_URL,
   GA_MEASUREMENT_ID,
 } from '../../lib/config';
 
@@ -90,7 +89,7 @@ const {
   ],
 } = Astro.props;
 
-const SITE_ORIGIN = new URL(SITE_URL).origin;
+const SITE_ORIGIN = Astro.site!.origin;
 const currentPath = Astro.url?.pathname ?? '/';
 
 function toAbsoluteUrl(value?: string): string | undefined {

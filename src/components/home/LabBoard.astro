@@ -5,8 +5,6 @@ import Icon from '../ui/Icon.astro';
 import HomeTerminal from './HomeTerminal';
 import ExperimentDisplay from './ExperimentDisplay.astro';
 import { DASHBOARDS } from '../../lib/datalab/registry';
-import IdentityPanel from '../identity-panel/IdentityPanel.astro';
-import { identityPanelData } from '../identity-panel/identity-panel.data';
 
 interface Props {
   projects: CollectionEntry<'projects'>[];
@@ -29,7 +27,12 @@ const modules = [
 <div class="lab-board stagger-in">
   <!-- Row 1: Main Hero Area -->
   <div class="board-row main-row">
-    <IdentityPanel data={identityPanelData} />
+    <section class="intro" aria-labelledby="name">
+      <p class="discipline">Software engineering · Control systems</p>
+      <h1 id="name">Jorge Luis <br/>Mayorga Taborda</h1>
+      <p>I build data-intensive software and design experiments to measure how control algorithms behave under disturbances.</p>
+      <nav aria-label="About Jorge"><a href="/cv/">View CV</a><a id="contact" href="/contact/">Get in touch</a></nav>
+    </section>
     <!-- Center: Main Monitor/Hero (ENHANCED) -->
     <div class="panel monitor-panel monitor-enhanced-frame panel-reveal-delay-1">
       <!-- Hardware mounts / corner decorations -->
@@ -42,8 +45,7 @@ const modules = [
       
       <div class="panel-header monitor-header">
         <div class="header-left">
-          <span class="label-tag">MAIN DISPLAY</span>
-          <span class="screen-mode">SIGNAL ANALYSIS</span>
+          <span class="label-tag">FEATURED EXPERIMENT</span>
         </div>
         <div class="panel-leds">
           <span class="led led-green led-pulse" title="System Active"></span>
@@ -56,73 +58,12 @@ const modules = [
         <ExperimentDisplay />
         <details class="terminal-drawer">
           <summary>Command terminal</summary>
-          <HomeTerminal client:load data={terminalData} />
+          <HomeTerminal client:visible data={terminalData} />
         </details>
       </div>
       
     </div>
 
-    <!-- Right Panel: Quick Info -->
-    <div class="panel info-panel panel-reveal-delay-2">
-      <div class="panel-header">
-        <div class="header-left">
-          <span class="label-tag">SYSTEM INFO</span>
-        </div>
-        <div class="panel-leds">
-          <span class="led led-green led-pulse"></span>
-        </div>
-      </div>
-      <div class="panel-content">
-        <div class="info-section">
-          <span class="info-label">LOCATION</span>
-          <span class="info-value">Bogotá, Colombia</span>
-        </div>
-        <div class="info-section">
-          <span class="info-label">FOCUS</span>
-          <span class="info-value">Robotics & Controls</span>
-        </div>
-        <div class="info-section">
-          <span class="info-label">STATUS</span>
-          <span class="info-value online">
-            <span class="led led-green led-pulse"></span>
-            Available
-          </span>
-        </div>
-        <div class="info-section">
-          <span class="info-label">CONTACT</span>
-          <a href="/contact/" id="contact" class="info-link">Contact Jorge</a>
-        </div>
-        
-        <!-- Now/Currently Section -->
-        <div class="now-section">
-          <div class="now-header">
-            <span class="now-label">NOW</span>
-            <span class="led led-green led-pulse"></span>
-          </div>
-          <ul class="now-list">
-            <li>Distributed control algorithms</li>
-            <li>FPGA-based estimation</li>
-            <li>Real-time systems</li>
-          </ul>
-        </div>
-        
-        <!-- Decorative vent -->
-        <div class="info-vent">
-          <span class="vent-slot"></span>
-          <span class="vent-slot"></span>
-          <span class="vent-slot"></span>
-          <span class="vent-slot"></span>
-          <span class="vent-slot"></span>
-        </div>
-      </div>
-      <div class="panel-footer">
-        <div class="screws">
-          <span class="screw"></span>
-          <span class="screw"></span>
-        </div>
-        <span class="serial">SN: 2024-JLMT</span>
-      </div>
-    </div>
   </div>
 
   <nav class="board-row modules-row" aria-label="Explore the lab">
@@ -200,6 +141,18 @@ const modules = [
 </div>
 
 <style>
+  .intro { align-self:center; display:grid; gap:1rem; padding:clamp(1rem,3vw,3rem); color:var(--lab-text-primary); }
+  .intro h1 { font:700 clamp(2.2rem,4.8vw,4.8rem)/1 var(--font-display); letter-spacing:-.045em; }
+  .intro p { max-width:44ch; line-height:1.55; }
+  .intro p, .intro h1 { margin:0; }
+  .intro .discipline { font:600 .8rem/1.4 var(--font-mono); }
+  .intro nav { display:flex; gap:1.2rem; }
+  .intro a { display:inline-flex; align-items:center; min-height:44px; color:inherit; text-underline-offset:.25em; }
+  @media(max-width: 768px) {
+    .intro { padding:.5rem .25rem 0; gap:.4rem; }
+    .intro h1 { font-size:clamp(1.8rem,7vw,2.5rem); }
+    .intro h1 br { display:none; } .intro h1 br::after { content:' '; }
+  }
   .lab-board {
     display: flex;
     flex-direction: column;
@@ -212,7 +165,7 @@ const modules = [
   }
 
   .main-row {
-    grid-template-columns: minmax(225px, 280px) minmax(0, 1fr) minmax(185px, 260px);
+    grid-template-columns: minmax(16rem, .78fr) minmax(0, 1.65fr);
   }
 
   .modules-row {

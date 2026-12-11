@@ -11,17 +11,22 @@ const sortedPapers = papers
 
 <BaseLayout title="Papers" description="Publications and academic work">
   <div class="page-header">
-    <SectionTitle as="h1">Papers</SectionTitle>
+    <SectionTitle as="h1">Publications</SectionTitle>
     <p class="page-description">
-      Academic publications, conference papers, and research contributions 
-      in robotics, control systems, and distributed systems.
+      Conference publications and an undergraduate thesis in power systems, FPGA control and signal processing.
     </p>
   </div>
 
   <PaperList papers={sortedPapers} />
+  <section class="poster"><h2>Conference poster</h2>
+    <h3>Beyond Nodal Damping</h3><p>Presented at the IEEE IAS Annual Meeting / ECCE graduate student poster competition, Vancouver, October 2026.</p>
+    <a href="https://github.com/jlmayorgaco/paper-P06-spectral-graph-power-dynamics">Research repository</a>
+  </section>
 </BaseLayout>
 
 <style>
+  .poster { margin:2rem 0; padding:1rem; border-top:1px solid var(--panel-border); }
+  .poster a { display:inline-flex; align-items:center; min-height:44px; }
   .page-header {
     margin-bottom: var(--space-2xl);
   }

@@ -7,9 +7,6 @@ tags: ["FPGA", "Verilog", "Robotics", "Control Systems"]
 stack: ["Verilog", "Vivado", "PWM", "Encoder"]
 featured: true
 order: 1
-links:
-  repo: "https://github.com/jlmayorga/motor-controller"
-  demo: "https://jlmayorga.co/projects/motor-controller"
 roadmap:
   completion: 65
   current_phase: "Prototype"

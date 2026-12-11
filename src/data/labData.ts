@@ -1,3 +1,4 @@
+import { CONTACT } from '../lib/config';
 // Lab Redesign - Centralized Data
 // All content for the lab interface
 
@@ -150,10 +151,10 @@ Focus: Robotics, Distributed Control, FPGA`,
     action: 'scroll-research',
   },
   contact: {
-    output: `Email: hello@jlmayorga.co
+    output: `Email: ${CONTACT.email}
 Available for collaborations
-GitHub: github.com/jlmayorga
-LinkedIn: linkedin.com/in/jlmayorga`,
+GitHub: ${CONTACT.github}
+LinkedIn: ${CONTACT.linkedin}`,
     action: 'scroll-contact',
   },
 };
@@ -163,10 +164,9 @@ export const quickCommands = ['whoami', 'projects', 'papers', 'research'];
 
 // Social Links
 export const socialLinks = [
-  { label: 'LinkedIn', href: 'https://linkedin.com/in/jlmayorga', icon: 'in' },
-  { label: 'GitHub', href: 'https://github.com/jlmayorga', icon: 'gh' },
-  { label: 'X', href: 'https://twitter.com/jlmayorga', icon: 'x' },
-  { label: 'Email', href: 'mailto:hello@jlmayorga.co', icon: 'ml' },
+  { label: 'LinkedIn', href: CONTACT.linkedin, icon: 'in' },
+  { label: 'GitHub', href: CONTACT.github, icon: 'gh' },
+  { label: 'Email', href: `mailto:${CONTACT.email}`, icon: 'ml' },
 ];
 
 // Wire Connections

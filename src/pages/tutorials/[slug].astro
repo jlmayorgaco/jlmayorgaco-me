@@ -14,7 +14,7 @@ export async function getStaticPaths() {
 
 const { item } = Astro.props;
 const { data } = item;
-const { Content } = await render(item);
+const { Content, headings } = await render(item);
 
 function formatDate(date: Date) {
   return date.toLocaleDateString('en-US', { 
@@ -66,15 +66,15 @@ function formatDate(date: Date) {
         </div>
       </header>
 
-      <div class="tutorial-toc">
+      {headings.some(h => h.depth === 2) && <div class="tutorial-toc">
         <div class="toc-header">
           <Icon name="list" size={14} />
           <span>Contents</span>
         </div>
-        <nav class="toc-nav">
-          <slot name="toc" />
+        <nav class="toc-nav" aria-label="On this page">
+          {headings.filter(h => h.depth === 2).map(h => <a href={'#' + h.slug}>{h.text}</a>)}
         </nav>
-      </div>
+      </div>}
 
       <div class="tutorial-body prose">
         <Content />
@@ -100,6 +100,11 @@ function formatDate(date: Date) {
 </BaseLayout>
 
 <style>
+  .toc-nav { display:grid; }
+  .toc-nav a { display:flex; align-items:center; min-height:44px; color:var(--lab-text-primary); }
+  .tutorial-body { min-width:0; overflow-wrap:anywhere; }
+  .tutorial-body :global(pre) { max-width:100%; overflow-x:auto; }
+  .tutorial-body :global(h2) { scroll-margin-top:6rem; }
   .tutorial-detail {
     background: var(--lab-bg-panel);
     border: 1px solid var(--panel-border);

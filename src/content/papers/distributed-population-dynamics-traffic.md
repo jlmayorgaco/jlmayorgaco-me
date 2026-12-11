@@ -1,22 +1,10 @@
 ---
-title: "Dinámicas poblacionales distribuidas aplicadas al control de tráfico urbano"
-venue: "Universidad de los Andes"
+title: Dinámicas Poblacionales Distribuidas Aplicadas al Control de Tráfico Urbano
+venue: Universidad de los Andes · Undergraduate thesis
 year: 2014
-authors: ["Jorge Luis Mayorga Taborda"]
-abstract: "This work applies distributed population dynamics concepts to urban traffic control. Using agent-based modeling, we simulate traffic flow as a system of interacting particles following probabilistic transition rules. The approach explores how local interaction rules can produce emergent global traffic patterns, with potential applications in traffic light coordination and congestion management."
-status: "published"
-featured: false
+authors:
+- Jorge Luis Mayorga Taborda
+abstract: Developed distributed urban traffic-signal controllers based on evolutionary games and population dynamics. Built a MATLAB–PTV VISSIM simulation interface for comparative studies of fixed-time, proportional and distributed controllers on three- and nine-intersection network models.
+pdf: https://repositorio.uniandes.edu.co/server/api/core/bitstreams/f2d97b2c-2dab-4a00-be25-798636ee21c6/content
+status: thesis
 ---
-
-## Focus
-
-- Distributed control
-- Traffic systems
-- Population dynamics
-
-## Contribution
-
-- Application of distributed dynamic systems to urban traffic control
-- Agent-based traffic simulation framework
-- Early exploration of multi-agent coordination
-- Connection between microscopic traffic models and macroscopic flow patterns

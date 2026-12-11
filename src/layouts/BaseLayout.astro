@@ -2,7 +2,6 @@
 import '../styles/main.scss';
 import SiteHead from '../components/shell/SiteHead.astro';
 import FooterDock from '../components/shell/FooterDock.astro';
-import MobileNav from '../components/shell/MobileNav.astro';
 import BottomTabBar from '../components/mobile/BottomTabBar.astro';
 import LabHeader from '../components/shell/LabHeader.astro';
 
@@ -47,7 +46,6 @@ const {
       </svg>
     </div>
     <LabHeader />
-    <MobileNav />
     <main id="main-content" class="base-main">
       <slot />
     </main>

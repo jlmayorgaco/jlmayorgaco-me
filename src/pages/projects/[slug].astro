@@ -1,6 +1,6 @@
 ---
 import ProjectLayout from '../../layouts/ProjectLayout.astro';
-import { getCollection, render } from 'astro:content';
+import { getCollection, getEntry, render } from 'astro:content';
 
 export async function getStaticPaths() {
   const projects = await getCollection('projects');
@@ -12,6 +12,8 @@ export async function getStaticPaths() {
 
 const { project } = Astro.props;
 const { Content } = await render(project);
+const tutorial = project.data.tutorial ? await getEntry('tutorials', project.data.tutorial) : undefined;
+if (project.data.tutorial && (!tutorial || tutorial.data.draft)) throw new Error('Missing public tutorial for ' + project.id);
 ---
 
 <ProjectLayout
@@ -25,5 +27,6 @@ const { Content } = await render(project);
   links={project.data.links}
   roadmap={project.data.roadmap}
 >
+  {tutorial && <a slot="guide" class="guide-link" href={'/tutorials/' + tutorial.id + '/'}>{tutorial.data.title} →</a>}
   <Content />
 </ProjectLayout>

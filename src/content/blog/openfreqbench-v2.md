@@ -8,41 +8,6 @@ tags: ["openfreqbench", "benchmarking", "power-systems", "estimation"]
 featured: false
 ---
 
-Released v2.0 of OpenFreqBench with major improvements:
+OpenFreqBench compares frequency estimators on simulated grid disturbances. Its YAML configuration records the scenario, random seeds and estimators. Each run produces per-trial errors and a machine-readable report.
 
-## What's New
-
-**Multi-Scenario Engine**
-- Configurable disturbance scenarios (frequency steps, ramps, oscillations)
-- Realistic PMU data replay
-- Stress testing under edge conditions
-
-**Automated Reporting**
-- PDF report generation with matplotlib figures
-- Comparative analysis across estimators
-- Statistical significance testing
-
-**Estimator API v2**
-- Standardized parameter interface
-- Streaming support for continuous data
-- Memory profiling tools
-
-## Preliminary Results
-
-Testing against 6 estimators (DFT, PLL-SOGI, EKF, UKF, RA-EKF, Neural) across 1000 synthetic scenarios:
-
-| Estimator | Avg Error | Max Error | Latency |
-|----------|-----------|-----------|---------|
-| DFT | 0.015 Hz | 0.089 Hz | 12 μs |
-| EKF | 0.008 Hz | 0.042 Hz | 89 μs |
-| RA-EKF | 0.006 Hz | 0.031 Hz | 156 μs |
-
-EKF variants showing best robustness to noise. Neural network approach promising but needs more training data.
-
-## Next Steps
-
-- Hardware-in-the-loop validation with real inverter data
-- Koopman operator methods comparison
-- Web interface for scenario configuration
-
-[OpenFreqBench source code](https://github.com/jlmayorgaco/py-power-systems-frequency-estimator-open-bench)
+[Run the three-trial comparison](/tutorials/reproduce-openfreqbench/) or [explore the project](/projects/openfreqbench/).

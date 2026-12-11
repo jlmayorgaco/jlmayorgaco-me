@@ -1,11 +1,10 @@
-# JLMT LAB - Robots.txt
-# https://jlmayorga.co
+import type { APIRoute } from 'astro';
+
+export const GET: APIRoute = ({ site }) => new Response(
+  `# JLMT LAB - Robots.txt
 
 User-agent: *
 Allow: /
-
-# Sitemap
-Sitemap: https://jlmayorga.co/sitemap-index.xml
 
 # Disallow admin/private
 Disallow: /api/
@@ -29,3 +28,7 @@ Disallow: /api/
 
 User-agent: Bytespider
 Disallow: /
+
+Sitemap: ` + new URL('/sitemap-index.xml', site).href + '\n',
+  { headers: { 'Content-Type': 'text/plain; charset=utf-8' } },
+);

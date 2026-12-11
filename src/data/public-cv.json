@@ -1,0 +1,126 @@
+{
+  "name": "Jorge Luis Mayorga Taborda",
+  "email": "jl.mayorga.co@gmail.com",
+  "views": {
+    "engineering": {
+      "summary": "Senior software engineer building production web and real-time data systems since 2017. Combines Angular/TypeScript interfaces with Node.js services, messaging, databases and AWS delivery. Experience includes industrial IoT platforms supporting 10,000+ devices, scoped reporting and API optimizations, payment integrations and concurrent end-to-end product contracts.",
+      "roles": [
+        {
+          "employer": "LevelBlue (Alert Logic / Fortra lineage)",
+          "title": "Senior Software Engineer",
+          "start": "2026-06",
+          "end": "present",
+          "scope": "Full-time; continuous tenure"
+        },
+        {
+          "employer": "Alert Logic / Fortra",
+          "title": "Senior Frontend Developer",
+          "start": "2021-07",
+          "end": "2026-05",
+          "scope": "Full-time; continuous tenure"
+        },
+        {
+          "employer": "Asset Monitoring Solutions Inc.",
+          "title": "Full-Stack Developer",
+          "start": "2018-09",
+          "end": "2021-07",
+          "scope": "Full-time"
+        },
+        {
+          "employer": "Fundación Soliun",
+          "title": "Full-Stack Developer / Technical Lead",
+          "start": "2021-03",
+          "end": "2024-10",
+          "scope": "Contract; concurrent"
+        },
+        {
+          "employer": "Bubbles Skin Care",
+          "title": "Software Engineer / Independent Full-Stack Developer",
+          "start": "2022-01",
+          "end": "2024-12",
+          "scope": "Freelance; concurrent"
+        }
+      ],
+      "education": [
+        {
+          "degree": "M.Sc. in Electronics and Computer Engineering",
+          "institution": "Universidad de los Andes",
+          "year": "2017"
+        },
+        {
+          "degree": "Master's in Big Data and Artificial Intelligence",
+          "institution": "Universidad Isabel I (in collaboration with Structuralia)",
+          "year": "2024"
+        },
+        {
+          "degree": "B.Sc. / Ingeniero Electrónico (Electronic Engineering)",
+          "institution": "Universidad de los Andes",
+          "year": "2015"
+        },
+        {
+          "degree": "Master's in Robotics and Industrial Process Automation",
+          "institution": "Universidad Internacional de Valencia (VIU)",
+          "year": "In progress"
+        },
+        {
+          "degree": "Master's in Artificial Intelligence",
+          "institution": "Universidad Internacional de Valencia (VIU)",
+          "year": "In progress"
+        }
+      ]
+    },
+    "research": {
+      "summary": "Electronic engineer with an M.Sc. in Electronics and Computer Engineering and extensive professional software experience. Research spans FPGA control emulation, state estimation, networked control and power-system dynamics, with two IEEE conference papers. Current robotics work concerns simulation-based heterogeneous AMR coordination; industry experience centers on software and industrial IoT.",
+      "roles": [
+        {
+          "employer": "LevelBlue (Alert Logic / Fortra lineage)",
+          "title": "Senior Software Engineer",
+          "start": "2026-06",
+          "end": "present",
+          "scope": "Full-time; continuous tenure"
+        },
+        {
+          "employer": "Alert Logic / Fortra",
+          "title": "Senior Frontend Developer",
+          "start": "2021-07",
+          "end": "2026-05",
+          "scope": "Full-time; continuous tenure"
+        },
+        {
+          "employer": "Asset Monitoring Solutions Inc.",
+          "title": "Full-Stack Developer",
+          "start": "2018-09",
+          "end": "2021-07",
+          "scope": "Full-time"
+        }
+      ],
+      "education": [
+        {
+          "degree": "M.Sc. in Electronics and Computer Engineering",
+          "institution": "Universidad de los Andes",
+          "year": "2017"
+        },
+        {
+          "degree": "Master's in Big Data and Artificial Intelligence",
+          "institution": "Universidad Isabel I (in collaboration with Structuralia)",
+          "year": "2024"
+        },
+        {
+          "degree": "B.Sc. / Ingeniero Electrónico (Electronic Engineering)",
+          "institution": "Universidad de los Andes",
+          "year": "2015"
+        },
+        {
+          "degree": "Master's in Robotics and Industrial Process Automation",
+          "institution": "Universidad Internacional de Valencia (VIU)",
+          "year": "In progress"
+        },
+        {
+          "degree": "Master's in Artificial Intelligence",
+          "institution": "Universidad Internacional de Valencia (VIU)",
+          "year": "In progress"
+        }
+      ]
+    }
+  }
+}

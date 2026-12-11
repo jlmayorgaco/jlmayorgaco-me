@@ -9,8 +9,8 @@ import icon from "astro-icon";
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-	site: 'https://jlmayorga.com.co',
-	redirects: { '/papers/distributed-control': '/papers/' },
+	site: process.env.PUBLIC_SITE_URL || 'https://jlmayorgaco-me.vercel.app',
+	redirects: { '/papers/distributed-control': '/papers/', '/papers/long-term-space-systems': '/papers/', '/papers/fourier-phase-visualization': '/papers/' },
 	integrations: [
 		mdx(), 
 		react(), 

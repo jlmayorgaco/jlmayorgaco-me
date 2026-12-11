@@ -7,8 +7,6 @@ tags: ["Robotics", "Simulation", "Collaborative Robotics", "Safety"]
 stack: ["CoppeliaSim", "ROS", "Robotics Simulation", "Motion Planning"]
 featured: false
 order: 3
-links:
-  demo: "https://jlmayorga.co/projects/abb-yumi"
 roadmap:
   completion: 75
   current_phase: "Validation"

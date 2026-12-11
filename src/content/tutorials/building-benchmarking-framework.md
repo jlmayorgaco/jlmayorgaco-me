@@ -52,6 +52,7 @@ Define diverse, realistic test cases:
 
 ```python
 def compute_confidence_interval(data, confidence=0.95):
+    import numpy as np
     import scipy.stats as stats
     n = len(data)
     mean = np.mean(data)

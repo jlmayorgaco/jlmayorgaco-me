@@ -1,23 +1,15 @@
 ---
-title: "Development of Real-Time Control Emulator in FPGA using HiLeS Methodology"
-venue: "IECON 2015 — IEEE Industrial Electronics Society Conference"
+title: Development of real-time control emulator in FPGA using HiLeS methodology
+venue: IECON 2015 — 41st Annual Conference of the IEEE Industrial Electronics Society
 year: 2015
-authors: ["J.L. Mayorga", "C. Dominguez-Bonilla", "A. Gutierrez", "F. Jimenez", "H. Chamorro"]
-abstract: "This paper presents the development of a real-time control emulator using FPGA technology and the HiLeS (Hardware-in-the-Loop Simulation) methodology. The system implements control algorithms in hardware for deterministic execution, bypassing the non-real-time limitations of software-based controllers. The emulator supports multiple control strategies including PID, state feedback, and adaptive control, with configurable plant models."
-doi: "https://doi.org/10.1109/IECON.2015.7392735"
-status: "published"
+authors:
+- Jorge Luis Mayorga
+- Camilo Dominguez-Bonilla
+- Alonso Gutierrez
+- José Fernando Jiménez Vargas
+- Harold Chamorro
+abstract: Co-authored model-driven FPGA control-emulation research connecting SysML/Petri-net design specifications with generated VHDL-AMS implementations for PI, LQR and fuzzy control examples.
+doi: https://doi.org/10.1109/IECON.2015.7392735
+status: published
 featured: false
 ---
-
-## Focus
-
-- Hardware-in-the-loop systems
-- FPGA-based control emulation
-- Real-time systems
-
-## Contribution
-
-- Implementation of control systems in FPGA using HiLeS methodology
-- Validation framework for real-time control algorithms
-- Early work bridging control theory and hardware execution
-- Reduced development time for embedded control systems

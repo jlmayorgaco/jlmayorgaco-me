@@ -8,7 +8,7 @@ stack: ["R", "Data Analysis", "Bibliometrics", "Text Mining"]
 featured: false
 order: 5
 links:
-  repo: "https://github.com/jlmayorga/r-biblio-synth"
+  repo: "https://github.com/jlmayorgaco/r-biblio-synth"
 roadmap:
   completion: 90
   current_phase: "Future"

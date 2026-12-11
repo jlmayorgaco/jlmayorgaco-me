@@ -17,7 +17,7 @@ const recentPosts = posts
   }));
 
 // Get latest papers
-const recentPapers = [...papers]
+const recentPapers = papers.filter(paper => paper.data.status === "published")
   .sort((a, b) => b.data.year - a.data.year)
   .slice(0, 3);
 ---

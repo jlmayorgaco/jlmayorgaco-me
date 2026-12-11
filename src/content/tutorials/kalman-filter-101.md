@@ -53,7 +53,8 @@ P(k|k) = [I - K(k) · H(k)] · P(k|k-1)
 import numpy as np
 
 class KalmanFilter:
-    def __init__(self, F, H, Q, R, x0, P0):
+    def __init__(self, F, H, Q, R, x0, P0, B=None):
+        self.B = B  # Optional control-input matrix
         self.F = F  # State transition matrix
         self.H = H  # Observation matrix
         self.Q = Q  # Process noise covariance
@@ -61,8 +62,12 @@ class KalmanFilter:
         self.x = x0 # State estimate
         self.P = P0 # Estimate covariance
     
-    def predict(self, u=np.zeros((2,1))):
-        self.x = self.F @ self.x + self.B @ u
+    def predict(self, u=None):
+        if u is not None and self.B is None:
+            raise ValueError("Provide B when using a control input")
+        self.x = self.F @ self.x
+        if u is not None:
+            self.x = self.x + self.B @ u
         self.P = self.F @ self.P @ self.F.T + self.Q
     
     def update(self, z):
@@ -83,7 +88,7 @@ class KalmanFilter:
 
 ## Common Pitfalls
 
-- **Tuning Q and R incorrectly**: Too high Q = too smooth, too high R = too responsive
+- **Tuning Q and R incorrectly**: Increasing process variance Q relative to measurement variance R generally makes a scalar filter respond more quickly to measurements. Increasing R gives the prediction more weight.
 - **Non-convergent systems**: Ensure system is observable
 - **Numerical instability**: Use square-root forms for high-dimensional systems
 
@@ -92,3 +97,5 @@ class KalmanFilter:
 - Implement an Extended Kalman Filter (EKF)
 - Try Unscented Kalman Filter (UKF) for highly nonlinear systems
 - Explore sensor fusion with multiple measurements
+
+[Explore the VHDL testbench project](/projects/fpga-kalman-estimation/).

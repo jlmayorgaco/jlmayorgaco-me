@@ -203,7 +203,6 @@ These are expensive/dangerous to test on real hardware.
 
 ## Code Repository
 
-HIL test framework: [github.com/jlmayorgaco/hil-motor-test](https://github.com/jlmayorgaco/hil-motor-test)
 
 Includes:
 - Simulink plant models (L0-L2)

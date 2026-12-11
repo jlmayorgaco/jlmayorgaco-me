@@ -37,6 +37,7 @@ const projects = defineCollection({
           pdf: z.string().url().optional(),
         })
         .optional(),
+      tutorial: z.string().optional(),
       roadmap: z.object({
         completion: z.number().min(0).max(100),
         current_phase: z.string(),
@@ -48,7 +49,7 @@ const projects = defineCollection({
         what_works: z.array(z.string()),
         limitations: z.array(z.string()),
         next_steps: z.array(z.string()),
-      }),
+      }).optional(),
     }),
 });
 
@@ -83,7 +84,7 @@ const papers = defineCollection({
       .regex(/^(?:https?:\/\/(?:dx\.)?doi\.org\/)?10\.\d{4,9}\/\S+$/i)
       .transform(value => 'https://doi.org/' + value.replace(/^https?:\/\/(?:dx\.)?doi\.org\//i, ''))
       .optional(),
-    status: z.enum(['published', 'under-review', 'preprint']).default('published'),
+    status: z.enum(['published', 'under-review', 'preprint', 'thesis']).default('published'),
     featured: z.boolean().default(false),
   }),
 });

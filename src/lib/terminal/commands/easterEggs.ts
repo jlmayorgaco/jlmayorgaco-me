@@ -17,7 +17,7 @@ const NEOFETCH_ASCII = `       ████████       │jlmt@lab
     ██          ████ │Languages: Python, C++, VHDL, Julia
     ████████████████  │Special: ROS, FPGA, Control Theory
 
-    jlmayorga.co      │Status: ACTIVE`;
+    JLMT Lab         │Status: ACTIVE`;
 
 const TOP_ASCII = `top - ${new Date().toLocaleTimeString()} up 847 days, load: 0.42
 Tasks: 3 sleeping, 12 running, 0 zombie
@@ -232,12 +232,12 @@ const pingCommand: CommandDefinition = {
   aliases: ['ping'],
   description: 'Ping host',
   category: 'easter',
-  execute: () => ({ output: `PING lab.jlmayorga.co
+  execute: () => ({ output: `PING lab.local
 Reply from 127.0.0.1: bytes=64 time<1ms TTL=64
 Reply from 127.0.0.1: bytes=64 time<1ms TTL=64
 Reply from 127.0.0.1: bytes=64 time<1ms TTL=64
 
---- lab.jlmayorga.co ping statistics ---
+--- lab.local ping statistics ---
 3 packets transmitted, 3 received, 0% packet loss`, action: 'none' }),
 };
 

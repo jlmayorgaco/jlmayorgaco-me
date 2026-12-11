@@ -8,10 +8,10 @@
 // SITE METADATA
 // ============================================================
 
-export const SITE_TITLE = 'jlmayorga.co';
+export const SITE_TITLE = 'JLMT Lab';
 export const SITE_DESCRIPTION =
   'Research Engineer | Robotics, Distributed Control & Full-Stack Systems';
-export const SITE_URL = 'https://jlmayorga.co';
+
 
 // Analytics
 export const GA_MEASUREMENT_ID = '';
@@ -28,20 +28,21 @@ export type NavItem = {
 
 // Primary navigation
 export const NAV_ITEMS: readonly NavItem[] = [
-  { href: '/about', label: 'Me' },
-  { href: '/portfolio', label: 'Portfolio' },
+  { href: '/projects', label: 'Projects' },
   { href: '/tutorials', label: 'Tutorials' },
-  { href: '/datalab', label: 'Lab' },
+  { href: '/papers', label: 'Publications' },
   { href: '/blog', label: 'Blog' },
+  { href: '/cv', label: 'CV' },
 ] as const;
 
 // Secondary navigation
 export const NAV_SECONDARY: readonly NavItem[] = [
   { href: '/now', label: 'Now' },
   { href: '/media', label: 'Media' },
-  { href: '/projects', label: 'Projects' },
+  { href: '/about', label: 'About Jorge' },
+  { href: '/portfolio', label: 'Portfolio archive' },
   { href: '/research', label: 'Research' },
-  { href: '/papers', label: 'Papers' },
+  { href: '/datalab', label: 'Data Lab' },
   { href: '/contact', label: 'Contact' },
 ] as const;
 
@@ -67,7 +68,7 @@ export type SocialLink = {
 };
 
 export const CONTACT = {
-  email: 'jl.mayorga.co+me@gmail.com',
+  email: 'jl.mayorga.co@gmail.com',
   github: 'https://github.com/jlmayorgaco',
   linkedin: 'https://www.linkedin.com/in/jorge-luis-mayorga-taborda-a33a16102/',
 } as const;

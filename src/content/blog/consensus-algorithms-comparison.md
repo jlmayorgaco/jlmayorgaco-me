@@ -230,7 +230,6 @@ cmd_vel = pid(x_desired - x_actual, y_desired - y_actual)
 
 ## Code & Data
 
-Full benchmark suite: [github.com/jlmayorgaco/consensus-benchmark](https://github.com/jlmayorgaco/consensus-benchmark)
 
 Includes:
 - ESP32 firmware (Arduino/PlatformIO)

@@ -64,6 +64,7 @@ const { title, summary, year, status = 'published', tags, stack, cover, links, r
         </div>
         <h1 class="project-title">{title}</h1>
         {summary && <p class="project-summary">{summary}</p>}
+        <slot name="guide" />
       </header>
 
       {cover && (
@@ -93,6 +94,8 @@ const { title, summary, year, status = 'published', tags, stack, cover, links, r
 </BaseLayout>
 
 <style>
+  .project-header :global(.guide-link) { display:inline-flex; align-items:center; min-height:44px; padding:.5rem 1rem; margin-top:.75rem; background:var(--screen-bg); color:white; border-radius:4px; text-underline-offset:.2em; }
+  .project-sections { overflow-wrap:anywhere; }
   .project-panel {
     background: var(--lab-bg-panel);
     border: 1px solid var(--panel-border);

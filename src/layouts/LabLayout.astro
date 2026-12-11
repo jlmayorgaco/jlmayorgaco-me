@@ -1,9 +1,8 @@
 ---
 import '../styles/main.scss';
 import SiteHead from '../components/shell/SiteHead.astro';
-import TopNav from '../components/shell/TopNav/TopNav.astro';
+import LabHeader from '../components/shell/LabHeader.astro';
 import FooterDock from '../components/shell/FooterDock.astro';
-import MobileNav from '../components/shell/MobileNav.astro';
 import BottomTabBar from '../components/mobile/BottomTabBar.astro';
 import AmbientDroneLayer from '../components/home/AmbientDroneLayer';
 import BackgroundCircuitLayer from '../components/shell/BackgroundCircuitLayer.astro';
@@ -38,8 +37,7 @@ const { title, description, canonical, image, type = 'website' } = Astro.props;
     <ReactiveCircuitBackground client:visible />
 
     <ElectricFieldCursor client:visible>
-      <TopNav />
-      <MobileNav />
+      <LabHeader />
 
       <main class="lab-main">
         <slot />

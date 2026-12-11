@@ -93,8 +93,7 @@ sudo apt install ros-humble-desktop
 mkdir -p ~/swarm_ws/src
 cd ~/swarm_ws/src
 
-# Our nodes become ROS2 packages
-git clone https://github.com/jlmayorgaco/swarm_coordination.git
+# Place the ROS 2 packages for your workspace in src/
 cd ..
 
 colcon build

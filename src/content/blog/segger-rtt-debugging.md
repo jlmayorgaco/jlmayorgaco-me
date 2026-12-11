@@ -350,7 +350,6 @@ void task_a(void) {
 
 - SEGGER RTT: [segger.com/products/debug-probes/j-link/technology/rtt](https://www.segger.com/products/debug-probes/j-link/technology/about-real-time-transfer/)
 - GitHub: [github.com/SEGGERMicro/RTT](https://github.com/SEGGERMicro/RTT)
-- Our wrapper: [github.com/jlmayorgaco/rtt-logger](https://github.com/jlmayorgaco/rtt-logger)
 
 ---
 

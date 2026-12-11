@@ -1,89 +1,56 @@
 ---
-import snapshot from '../../data/datalab/openfreqbench.json';
+import trace from '../../data/openfreqbench-step.csv?raw';
+import downloadUrl from '../../data/openfreqbench-step.csv?url&no-inline';
 
-const samples = snapshot.waveform.data;
-const first = samples[0].t;
-const duration = samples[samples.length - 1].t - first;
-const peak = Math.max(1, ...samples.map(({ v }) => Math.abs(v)));
-const points = samples.map(({ t, v }) =>
-  `${(t - first) / duration * 600},${60 - v / peak * 48}`
-).join(' ');
+const samples = trace.trim().split(/\r?\n/).slice(1).map(row => row.split(',').map(Number));
+const paths = [1, 2, 3].map(column => samples.map(([time, ...hz]) =>
+  `${(time - 480) / 190 * 600},${(60.10 - hz[column - 1]) / 1.30 * 120}`
+).join(' '));
 ---
-
 <section class="experiment" aria-labelledby="experiment-title">
-  <div>
-    <h2 id="experiment-title">{snapshot.title}</h2>
-    <p>Comparing frequency estimators for low-inertia power grids.</p>
+  <div class="experiment-heading">
+    <span class="instrument">FREQUENCY RESPONSE</span>
+    <h2 id="experiment-title">OpenFreqBench</h2>
+    <p>How quickly can two estimators follow a sudden drop in grid frequency?</p>
   </div>
-  <figure class="experiment__trace">
-    <figcaption>
-      <span>Sample waveform</span>
-      <span>{snapshot.waveform.sample_rate.toLocaleString('en-US')} samples/s</span>
-    </figcaption>
-    <svg viewBox="0 0 600 120" preserveAspectRatio="none" role="img"
-      aria-label={`Example signal with ${samples.length} samples over ${duration * 1000} milliseconds`}>
-      <line x1="0" y1="60" x2="600" y2="60" />
-      <polyline {points} fill="none" vector-effect="non-scaling-stroke" />
-    </svg>
-    <div class="experiment__axis" aria-hidden="true">
-      <span>{first * 1000} ms</span><span>{samples[samples.length - 1].t * 1000} ms</span>
+  <figure>
+    <figcaption><span>Frequency (Hz)</span><span>Trial 1 · seed 12345</span></figcaption>
+    <div class="plot">
+      <div class="values" aria-hidden="true"><span>60.1</span><span>58.8</span></div>
+      <svg viewBox="0 0 600 120" preserveAspectRatio="none" role="img"
+        aria-label="The reference drops from 60 to 58.91 Hz at 527 milliseconds. The zero-crossing estimate responds first in this trial.">
+        {paths.map((points, i) => <polyline class={'line-' + i} {points} vector-effect="non-scaling-stroke" />)}
+      </svg>
     </div>
+    <div class="axis" aria-hidden="true"><span>480 ms</span><span>670 ms</span></div>
+    <ul class="legend" aria-label="Traces"><li>Reference</li><li>ZCD</li><li>IpDFT</li></ul>
   </figure>
-  <div class="experiment__links">
-    <a href="/projects/openfreqbench/">Explore the project <span aria-hidden="true">→</span></a>
-    <a href="/papers/sgsma-2026-benchmarking/">Read the benchmark paper</a>
+  <div class="actions">
+    <a class="primary" href="/projects/openfreqbench/">Explore the project →</a>
+    <a href="/tutorials/reproduce-openfreqbench/">Reproduce this run</a>
+    <a href={downloadUrl} download="openfreqbench-step.csv">Trace CSV</a>
   </div>
 </section>
-
 <style>
-  .experiment {
-    display: grid;
-    align-content: space-between;
-    flex: 1;
-    gap: var(--space-lg);
-    padding: clamp(1rem, 2.2vw, 2rem);
-    background: var(--screen-bg);
-    color: #edf5f2;
-    border-radius: var(--radius-md);
-  }
-  h2 { font: 700 clamp(1.65rem, 3.2vw, 3rem)/1.05 var(--font-display); color: inherit; }
-  p { max-width: 47ch; margin-top: var(--space-sm); color: #cad7d3; line-height: 1.5; }
-  .experiment__trace { margin: 0; }
-  figcaption, .experiment__axis {
-    display: flex;
-    justify-content: space-between;
-    gap: var(--space-sm);
-    font: 0.75rem/1.5 var(--font-mono);
-    color: #b9ceca;
-  }
-  svg {
-    display: block;
-    width: 100%;
-    height: clamp(5.5rem, 10vw, 8rem);
-    margin: var(--space-xs) 0;
-    background-image: linear-gradient(to right, #40545266 1px, transparent 1px),
-      linear-gradient(to bottom, #40545266 1px, transparent 1px);
-    background-size: 10% 25%;
-  }
-  line { stroke: #819c96; stroke-dasharray: 3 5; }
-  polyline { stroke: var(--accent-cyan); stroke-width: 2.5; stroke-linejoin: round; }
-  .experiment__links { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); }
-  a {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-sm);
-    min-height: 44px;
-    color: #edf5f2;
-    font: 600 0.875rem var(--font-mono);
-    text-underline-offset: 0.25em;
-  }
-  a:first-child {
-    padding: 0 var(--space-md);
-    background: var(--accent-cyan);
-    border-radius: var(--radius-sm);
-    color: var(--screen-bg);
-    text-decoration: none;
-  }
-  a:hover { text-decoration: underline; }
-  a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  .experiment { display:grid; gap:1rem; padding:clamp(1rem,2vw,2rem); color:#f1f6f3; background:#17292d; border-radius:var(--radius-md); }
+  .instrument, figcaption, .axis, .values, .legend { font: .75rem/1.5 var(--font-mono); color:#c5d5d6; }
+  .instrument { color:#87e1ce; letter-spacing:.1em; }
+  h2 { font:700 clamp(2rem,4vw,3.6rem)/1.05 var(--font-display); margin:.4rem 0; color:inherit; }
+  p { max-width:50ch; line-height:1.5; color:#d4e1df; }
+  figure { margin:0; }
+  figcaption,.axis,.actions,.legend { display:flex; justify-content:space-between; align-items:center; gap:.5rem; }
+  .plot { display:grid; grid-template-columns:auto minmax(0,1fr); gap:.45rem; margin-top:.5rem; }
+  .values { display:flex; flex-direction:column; justify-content:space-between; }
+  svg { width:100%; min-width:0; height:clamp(5rem,10vw,9rem); background-image:linear-gradient(to right,#53707455 1px,transparent 1px),linear-gradient(to bottom,#53707455 1px,transparent 1px); background-size:10% 25%; }
+  polyline { fill:none; stroke-width:2; stroke-linejoin:round; }
+  .line-0 { stroke:#fff; stroke-dasharray:4 4; } .line-1 { stroke:#6ce4cd; } .line-2 { stroke:#ffbd78; }
+  .axis { margin-left:2.6rem; } .legend,.actions { flex-wrap:wrap; justify-content:flex-start; gap:.35rem 1rem; }
+  .legend { list-style:none; padding:0; margin:.5rem 0 0; }
+  .legend li { color:inherit; margin:0; }
+  .experiment-heading p { margin:0; }
+  .legend li::before { content:''; display:inline-block; width:1rem; margin-right:.35rem; vertical-align:middle; border-top:2px dashed #fff; }
+  .legend li:nth-child(2)::before { border-top:2px solid #6ce4cd; } .legend li:nth-child(3)::before { border-top:2px solid #ffbd78; }
+  .actions a { color:#fff; display:inline-flex; align-items:center; min-height:44px; font-size:.9rem; text-underline-offset:.23em; }
+  .actions .primary { color:#102923; background:#83e1cf; padding:.5rem .85rem; border-radius:4px; font-weight:700; text-decoration:none; }
+  a:focus-visible { outline:2px solid #fff; outline-offset:2px; }
 </style>

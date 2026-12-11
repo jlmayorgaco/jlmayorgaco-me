@@ -7,8 +7,6 @@ tags: ["Multi-Agent Systems", "Distributed Control", "Graph Theory", "Coordinati
 stack: ["Python", "ROS2", "Graph Theory", "Control Theory"]
 featured: false
 order: 4
-links:
-  repo: "https://github.com/jlmayorga/agv-coordination"
 roadmap:
   completion: 40
   current_phase: "Research"
