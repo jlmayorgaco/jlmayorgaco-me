@@ -18,7 +18,7 @@ const paths = [1, 2, 3].map(column => samples.map(([time, ...hz]) =>
     <div class="plot">
       <div class="values" aria-hidden="true"><span>60.1</span><span>58.8</span></div>
       <svg viewBox="0 0 600 120" preserveAspectRatio="none" role="img"
-        aria-label="The reference drops from 60 to 58.91 Hz at 527 milliseconds. The zero-crossing estimate responds first in this trial.">
+        aria-label="The reference drops from 60 to 58.91 Hz at 527 milliseconds. The sampled traces cross 59.46 Hz at 537 ms for ZCD and 544 ms for IpDFT.">
         {paths.map((points, i) => <polyline class={'line-' + i} {points} vector-effect="non-scaling-stroke" />)}
       </svg>
     </div>

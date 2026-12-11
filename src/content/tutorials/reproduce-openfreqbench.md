@@ -33,6 +33,6 @@ CPU time depends on your machine. Check the scenario, seeds and commit first if 
 
 ## Read the trace
 
-In trial 1 the reference steps from 60 to about 58.91 Hz at 0.527 s. ZCD responds earlier in this window. The errors in the table cover the full duration of all three trials. In each estimator’s `IEEE_Freq_Step` signals CSV, select `run_idx = 0` and plot `f_true_hz` and `f_hat_hz` against `t_s`. The [home-page graph](/#experiment-title) shows 480–670 ms, sampled every millisecond.
+In trial 1 the reference steps from 60 to about 58.91 Hz at 0.527 s. In the trace sampled at 1 ms, ZCD first falls below 59.46 Hz at 537 ms and IpDFT at 544 ms. The errors in the table cover the full duration of all three trials. In each estimator’s `IEEE_Freq_Step` signals CSV, select `run_idx = 0` and plot `f_true_hz` and `f_hat_hz` against `t_s`. The [home-page graph](/#experiment-title) shows 480–670 ms, sampled every millisecond.
 
 [Return to the project](/projects/openfreqbench/) · [Read the published study](/papers/sgsma-2026-benchmarking/)
