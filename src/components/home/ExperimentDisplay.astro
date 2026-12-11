@@ -7,11 +7,10 @@ const paths = [1, 2, 3].map(column => samples.map(([time, ...hz]) =>
   `${(time - 480) / 190 * 600},${(60.10 - hz[column - 1]) / 1.30 * 120}`
 ).join(' '));
 ---
-<section class="experiment" aria-labelledby="experiment-title">
+<div class="experiment">
   <div class="experiment-heading">
-    <span class="instrument">FREQUENCY RESPONSE</span>
     <h2 id="experiment-title">OpenFreqBench</h2>
-    <p>How quickly can two estimators follow a sudden drop in grid frequency?</p>
+    <p>How fast can two estimators track a frequency drop?</p>
   </div>
   <figure>
     <figcaption><span>Frequency (Hz)</span><span>Trial 1 · seed 12345</span></figcaption>
@@ -24,39 +23,44 @@ const paths = [1, 2, 3].map(column => samples.map(([time, ...hz]) =>
     </div>
     <div class="axis" aria-hidden="true"><span>480 ms</span><span>670 ms</span></div>
     <ul class="legend" aria-label="Traces"><li>Reference</li><li>ZCD</li><li>IpDFT</li></ul>
+    <a class="csv" href={downloadUrl} download="openfreqbench-step.csv" aria-label="Download trace CSV">CSV ↓</a>
   </figure>
   <div class="actions">
-    <a class="primary" href="/projects/openfreqbench/">Explore the project →</a>
-    <a href="/tutorials/reproduce-openfreqbench/">Reproduce this run</a>
-    <a href={downloadUrl} download="openfreqbench-step.csv">Trace CSV</a>
+    <a class="primary" href="/projects/openfreqbench/">Explore project →</a>
+    <a href="/tutorials/reproduce-openfreqbench/">Reproduce this run ↗</a>
   </div>
-</section>
+</div>
 <style>
-  .experiment { display:grid; gap:1rem; padding:clamp(1rem,2vw,2rem); color:#f1f6f3; background:#17292d; border-radius:var(--radius-md); }
-  .instrument, figcaption, .axis, .values, .legend { font: .75rem/1.5 var(--font-mono); color:#c5d5d6; }
-  .instrument { color:#87e1ce; letter-spacing:.1em; }
-  h2 { scroll-margin-top: 6rem; font:700 clamp(2rem,4vw,3.6rem)/1.05 var(--font-display); margin:.4rem 0; color:inherit; }
-  p { max-width:50ch; line-height:1.5; color:#d4e1df; }
-  figure { margin:0; }
-  figcaption,.axis,.actions,.legend { display:flex; justify-content:space-between; align-items:center; gap:.5rem; }
-  .plot { display:grid; grid-template-columns:auto minmax(0,1fr); gap:.45rem; margin-top:.5rem; }
-  .values { display:flex; flex-direction:column; justify-content:space-between; }
-  svg { width:100%; min-width:0; height:clamp(5rem,10vw,9rem); background-image:linear-gradient(to right,#53707455 1px,transparent 1px),linear-gradient(to bottom,#53707455 1px,transparent 1px); background-size:10% 25%; }
-  polyline { fill:none; stroke-width:2; stroke-linejoin:round; }
-  .line-0 { stroke:#fff; stroke-dasharray:4 4; } .line-1 { stroke:#6ce4cd; } .line-2 { stroke:#ffbd78; }
-  .axis { margin-left:2.6rem; } .legend,.actions { flex-wrap:wrap; justify-content:flex-start; gap:.35rem 1rem; }
-  .legend { list-style:none; padding:0; margin:.5rem 0 0; }
-  .legend li { color:inherit; margin:0; }
-  .experiment-heading p { margin:0; }
-  .legend li::before { content:''; display:inline-block; width:1rem; margin-right:.35rem; vertical-align:middle; border-top:2px dashed #fff; }
-  .legend li:nth-child(2)::before { border-top:2px solid #6ce4cd; } .legend li:nth-child(3)::before { border-top:2px solid #ffbd78; }
-  .actions a { color:#fff; display:inline-flex; align-items:center; min-height:44px; font-size:.9rem; text-underline-offset:.23em; }
-  .actions .primary { color:#102923; background:#83e1cf; padding:.5rem .85rem; border-radius:4px; font-weight:700; text-decoration:none; }
-  a:focus-visible { outline:2px solid #fff; outline-offset:2px; }
-  @container (max-width: 26rem) {
-    .experiment { padding: 1rem; }
-    h2 { font-size: clamp(1.5rem, 9cqi, 2.3rem); }
-    figcaption { flex-wrap: wrap; }
-    svg { height: 6rem; }
+  .experiment { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.25fr); grid-template-areas: "heading figure" "actions figure"; gap: .8rem 1.2rem; align-items: start; padding: 1.2rem; }
+  .experiment-heading { grid-area: heading; }
+  h2 { margin: .2rem 0 .4rem; color: var(--lab-text-primary); font: 700 clamp(1.8rem, 4.05cqi, 2.65rem)/1.1 var(--font-display); letter-spacing: -.035em; scroll-margin-top: 6rem; }
+  p { margin: 0; max-width: 34ch; color: var(--lab-text-primary); font-size: 1.06rem; line-height: 1.4; }
+  figure { grid-area: figure; position: relative; min-width: 0; align-self: stretch; display: flex; flex-direction: column; justify-content: center; margin: 0; padding: .8rem 1rem; border: 1px solid #10262b; background: #142c30; border-radius: .35rem; color: #e1efec; }
+  figcaption, .axis, .values, .legend, .csv { font: .73rem/1.4 var(--font-mono); color: inherit; }
+  figcaption, .axis { display: flex; justify-content: space-between; gap: .5rem; }
+  .plot { display: grid; grid-template-columns: auto minmax(0,1fr); gap: .45rem; margin: .4rem 0 .15rem; }
+  .values { display: flex; flex-direction: column; justify-content: space-between; }
+  svg { width: 100%; height: clamp(5rem, 12cqi, 8rem); background-image: linear-gradient(to right,#86a5a738 1px,transparent 1px),linear-gradient(to bottom,#86a5a735 1px, transparent 1px); background-size: 10% 25%; }
+  polyline { fill: none; stroke-width: 2; stroke-linejoin: round; }
+  .line-0 { stroke: white; stroke-dasharray: 4 4; } .line-1 { stroke: #76e3ce; } .line-2 { stroke: #ffc16b; }
+  .axis { margin-left: 2.45rem; }
+  .legend { display: flex; flex-wrap: wrap; gap: .35rem .85rem; list-style: none; padding: 0 3rem 0 0; margin: .45rem 0 0; }
+  .legend li { margin: 0; color: inherit; }
+  .legend li::before { content: ''; display: inline-block; width: .95rem; margin-right: .25rem; vertical-align: middle; border-top: 2px dashed white; }
+  .legend li:nth-child(2)::before { border-top: 2px solid #76e3ce; } .legend li:nth-child(3)::before { border-top: 2px solid #ffc16b; }
+  .csv { position: absolute; right: .75rem; bottom: .45rem; padding: .3rem 0; text-underline-offset: .15rem; }
+  .actions { grid-area: actions; align-self: end; display: grid; justify-items: start; }
+  .actions a { min-height: 40px; display: inline-flex; align-items: center; color: var(--lab-text-primary); font: 600 .94rem/1.25 var(--font-mono); text-underline-offset: .22em; }
+  .actions a:not(.primary) { text-decoration: underline; }
+  .actions .primary { min-height: 44px; padding: .55rem 1rem; border-radius: .3rem; color: white; background: var(--station-button); text-decoration: none; }
+  .actions .primary:hover { text-decoration: underline; }
+  @container (max-width: 37rem) {
+    .experiment { grid-template-columns: 1fr; grid-template-areas: "heading" "figure" "actions"; gap: .32rem; padding: .55rem .7rem .3rem; }
+    h2 { font-size: 1.55rem; margin: 0 0 .2rem; }
+    p { font-size: .94rem; line-height: 1.3; max-width: none; }
+    figure { padding: .5rem .75rem; }
+    svg { height: 4.3rem; }
+    .actions { justify-items: stretch; }
+    .actions a { justify-content: center; }
   }
 </style>

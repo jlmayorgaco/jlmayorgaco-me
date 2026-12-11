@@ -327,7 +327,9 @@ const getSlideLabel = (slideId: IdentityPanelSlideId): string => {
               tabindex={isActive ? '0' : '-1'}
               hidden={!isActive}
             >
-              <SlideComponent {...slide.props} />
+              {slide.id === 'intro' && Astro.slots.has('intro')
+                ? <slot name="intro" />
+                : <SlideComponent {...slide.props} />}
             </section>
           );
         })}

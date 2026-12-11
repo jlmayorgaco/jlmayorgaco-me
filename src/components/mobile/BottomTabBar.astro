@@ -8,9 +8,11 @@ const icons: Record<string, string> = {
   '/projects': 'projects',
   '/tutorials': 'code',
   '/papers': 'file',
-  '/cv': 'cv',
+  '/cv': 'file',
   '/blog': 'file',
 };
+
+const items = currentPath === '' ? NAV_ITEMS.filter(item => item.href !== '/papers') : NAV_ITEMS;
 
 function isCurrent(href: string) {
   return currentPath === href || currentPath.startsWith(href + '/');
@@ -20,7 +22,7 @@ function isCurrent(href: string) {
 
 <nav class="tab-bar" aria-label="Mobile navigation">
   <ul class="tab-list">
-    {NAV_ITEMS.map((item) => (
+    {items.map((item) => (
       <li>
         <a
           href={item.href}

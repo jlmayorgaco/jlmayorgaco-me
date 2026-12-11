@@ -1,6 +1,7 @@
 ---
 import { NAV_ITEMS, NAV_SECONDARY } from '../../lib/config';
 import HeaderBrand from './HeaderBrand.astro';
+import Icon from '../ui/Icon.astro';
 import HeaderStatus from './HeaderStatus.astro';
 import TopNav from './TopNav/TopNav.astro';
 
@@ -37,11 +38,13 @@ const secondaryItems: HeaderNavItem[] = (NAV_SECONDARY as BaseNavItem[]).map((it
   <div class="c-lab-header__shell">
     <nav class="c-lab-header__inner" aria-label="Primary navigation">
 
-      <HeaderBrand />
+      {currentPath === '/'
+        ? <a href="/" class="workstation-brand" aria-label="JLMT Lab home"><Icon name="chip" size={22} />JLMT Lab</a>
+        : <HeaderBrand />}
 
       <TopNav
         primaryItems={primaryItems}
-        secondaryItems={secondaryItems}
+        secondaryItems={currentPath === '/' ? [] : secondaryItems}
       />
 
       <HeaderStatus />

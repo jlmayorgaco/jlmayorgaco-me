@@ -1,0 +1,49 @@
+.workstation-home {
+  --station-accent: #006f63;
+  --station-button: #007d6e;
+
+  &:not([class*='theme-']), &.theme-lab {
+    --lab-bg-base: #e9e9e2;
+    --lab-bg-panel: #f3f1e9;
+    --lab-bg-elevated: #f7f5ee;
+    --lab-bg-dark: #e4e3da;
+    --panel-border: #abaea6;
+    --lab-text-primary: #142426;
+    --lab-text-secondary: #46534f;
+  }
+  &.theme-dark, &.theme-matrix { --station-accent: #7ce1cc; }
+  .base-main { padding: 1.6rem clamp(1rem, 2.7vw, 2.35rem); }
+  .skip-link:not(:focus) { clip-path: inset(50%); }
+  .c-lab-header {
+    top: .5rem;
+    max-width: calc(var(--container-max) - 2rem);
+    margin: .65rem max(1rem, calc((100% - var(--container-max)) / 2 + 1rem)) 0;
+    border: 1px solid var(--panel-border);
+    border-radius: .46rem;
+    background: var(--lab-bg-panel);
+  }
+  .c-lab-header__shell::before, .c-lab-header__shell::after {
+    content: ''; position: absolute; inset-block: .5rem; width: .43rem; pointer-events: none;
+    background: radial-gradient(circle at center, #8e9189 0 1px, transparent 1px 2px, #989c94 2px 3px, transparent 3px) top / 100% .43rem no-repeat,
+                radial-gradient(circle at center, #8e9189 0 1px, transparent 1px 2px, #989c94 2px 3px, transparent 3px) bottom / 100% .43rem no-repeat;
+  }
+  .c-lab-header__shell::before { left: .5rem; }
+  .c-lab-header__shell::after { right: .5rem; }
+  .c-lab-header__inner { min-height: 4.15rem; padding: .35rem 2rem; }
+  .c-lab-header__signal { height: 2px; border-radius: .46rem .46rem 0 0; }
+  .c-lab-header__nav { justify-content: flex-end; }
+  .c-lab-header__status, .c-lab-header__tab-screw { display: none; }
+  .c-lab-header__tab { border-radius: .3rem; min-height: 2.45rem; color: var(--lab-text-primary); background: var(--lab-bg-panel); font-size: .94rem; }
+  .workstation-brand { display: inline-flex; align-items: center; gap: .6rem; min-height: 40px; padding: .26rem .68rem; color: var(--lab-text-primary); border: 1px solid var(--panel-border); border-radius: .35rem; font: 700 1.25rem/1 var(--font-display); text-decoration: none; }
+  .workstation-brand svg { color: var(--station-accent); }
+  .tab-bar { padding-bottom: max(.35rem, env(safe-area-inset-bottom)); background: var(--lab-bg-panel); }
+  .tab-bar .tab-label { font: 600 .7rem/1.2 var(--font-mono); text-transform: none; }
+  @media (min-width: 1024px) { .c-lab-header__actions { display: none; } }
+  @media (max-width: 700px) {
+    .c-lab-header__shell::before, .c-lab-header__shell::after { display: none; }
+    .base-main { padding: .55rem .55rem 4rem; }
+    .c-lab-header { margin: .4rem .55rem 0; top: .25rem; }
+    .c-lab-header__inner { min-height: 3rem; padding: .2rem .55rem; }
+    .workstation-brand { min-height: 34px; font-size: 1rem; }
+  }
+}

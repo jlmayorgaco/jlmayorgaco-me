@@ -83,5 +83,5 @@ export interface CommandResult {
 }
 
 export const TERMINAL_DIVIDER = '═'.repeat(40);
-export const QUICK_COMMANDS = ['whoami', 'projects', 'papers', 'research', 'help'] as const;
+export const QUICK_COMMANDS = ['projects', 'papers', 'help'] as const;
 export type QuickCommand = typeof QUICK_COMMANDS[number];

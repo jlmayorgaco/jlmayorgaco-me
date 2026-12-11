@@ -36,7 +36,7 @@ const {
       publishedTime={publishedTime}
     />
   </head>
-  <body class="base-layout">
+  <body class:list={['base-layout', { 'workstation-home': Astro.url.pathname === '/' }]}>
     <a href="#main-content" class="skip-link">Skip to content</a>
     <div class="bg-pattern">
       <div class="bg-grid"></div>

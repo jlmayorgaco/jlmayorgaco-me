@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect, useCallback, useMemo } from 'react';
 import './HomeTerminal.css';
+import { scrollToSection } from './scrollToSection';
 import type { TerminalData, HistoryEntry } from '../../lib/terminal/terminalTypes';
 import { QUICK_COMMANDS } from '../../lib/terminal/terminalTypes';
 import { executeCommand, getHelpText } from '../../lib/terminal';
@@ -12,15 +13,8 @@ interface Props {
 }
 
 const BOOT_SEQUENCE: HistoryEntry[] = [
-  { type: 'output', content: '// SYSTEM BOOT' },
-  { type: 'output', content: '$ whoami' },
+  { type: 'input', content: '$ whoami' },
   { type: 'output', content: 'Jorge Luis Mayorga Taborda' },
-  { type: 'output', content: 'Software engineer | Robotics & control research' },
-  { type: 'output', content: '' },
-  { type: 'output', content: '$ cat status.txt' },
-  { type: 'output', content: '→ Available for collaborations' },
-  { type: 'output', content: '' },
-  { type: 'output', content: 'Type "help" for available commands...' },
 ];
 
 const SCROLL_ACTIONS = ['scroll-projects', 'scroll-papers', 'scroll-research', 'scroll-contact'] as const;
@@ -47,7 +41,7 @@ function dispatchUIAction(action: UIAction) {
 function handleUIAction(action: UIAction) {
   switch (action.type) {
     case 'scroll':
-      document.getElementById(action.id)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      scrollToSection(action.id);
       break;
     case 'navigate':
       window.location.href = action.path;
@@ -102,7 +96,7 @@ export default function HomeTerminal({ data }: Props) {
       handleUIAction(result.uiAction);
     } else if (SCROLL_ACTIONS.includes(result.action as typeof SCROLL_ACTIONS[number])) {
       const id = result.action!.replace('scroll-', '');
-      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      scrollToSection(id);
     }
   }, [data]);
 
@@ -149,7 +143,7 @@ export default function HomeTerminal({ data }: Props) {
   }, [history]);
 
   const focusInput = useCallback(() => {
-    inputRef.current?.focus();
+    inputRef.current?.focus({ preventScroll: true });
   }, []);
 
   const handleQuickCommand = useCallback((cmd: string) => {
@@ -169,11 +163,10 @@ export default function HomeTerminal({ data }: Props) {
   ), [history]);
 
   return (
-    <div className="terminal-wrapper" onClick={focusInput} role="application" aria-label="Interactive terminal">
+    <div className="terminal-wrapper" onClick={focusInput} role="region" aria-label="Interactive terminal">
       <div className="terminal-header">
         <div className="header-left">
           <span className="label-tag">TERMINAL</span>
-          <span className="terminal-mode">INTERACTIVE</span>
         </div>
         <div className="header-right">
           <div className="leds" role="status" aria-label="System status">
@@ -184,8 +177,8 @@ export default function HomeTerminal({ data }: Props) {
         </div>
       </div>
 
-      <div className="terminal-body">
-        <div className="quick-chips" role="toolbar" aria-label="Quick commands">
+      <div className="terminal-body" data-boot-screen={history === BOOT_SEQUENCE || undefined}>
+        <div className="quick-chips" role="group" aria-label="Quick commands">
           {QUICK_COMMANDS.map(cmd => (
             <button
               key={cmd}
@@ -223,21 +216,11 @@ export default function HomeTerminal({ data }: Props) {
             autoCapitalize="off"
             spellCheck={false}
             aria-label="Terminal input"
-            placeholder="Type a command..."
+            placeholder={history === BOOT_SEQUENCE ? "▌" : "Type a command…"}
           />
         </div>
       </div>
 
-      <div className="terminal-footer">
-        <div className="waveform-bars" aria-hidden="true">
-          <span className="wave-bar" />
-          <span className="wave-bar" />
-          <span className="wave-bar" />
-          <span className="wave-bar" />
-          <span className="wave-bar" />
-        </div>
-        <span className="footer-label">LAB_TERMINAL v2.0</span>
-      </div>
     </div>
   );
 }

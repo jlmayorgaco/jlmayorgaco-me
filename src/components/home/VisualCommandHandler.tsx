@@ -1,5 +1,6 @@
 'use client';
 
+import { scrollToSection } from './scrollToSection';
 import { useEffect, useState, useCallback, useRef } from 'react';
 import { 
   VALID_THEMES, 
@@ -64,7 +65,7 @@ export default function VisualCommandHandler({ onOpenHmi, onCloseHmi, onConstruc
 
       case 'shuffle': {
         const board = document.querySelector('.lab-board');
-        const modulesRow = document.querySelector('.modules-row');
+        const modulesRow = Array.from(document.querySelectorAll<HTMLElement>('.modules-row')).find(row => row.getClientRects().length > 0);
         if (modulesRow && board) {
           board.classList.add('shuffling');
           board.classList.remove('shuffle-complete');
@@ -85,6 +86,8 @@ export default function VisualCommandHandler({ onOpenHmi, onCloseHmi, onConstruc
       }
 
       case 'reset':
+        document.querySelector('.lab-board')?.classList.remove(`layout-${currentLayout}`);
+        setCurrentLayout('default');
         document.body.classList.remove(`theme-${currentTheme}`);
         document.body.classList.add('theme-lab');
         setCurrentTheme('lab');
@@ -109,9 +112,8 @@ export default function VisualCommandHandler({ onOpenHmi, onCloseHmi, onConstruc
         setFocusedSection(action.id);
         document.body.classList.add('focus-mode');
         
-        const sectionEl = document.getElementById(action.id);
+        const sectionEl = scrollToSection(action.id);
         if (sectionEl) {
-          sectionEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
           sectionEl.classList.add('focus-highlight');
           highlightTimeoutRef.current = setTimeout(() => sectionEl.classList.remove('focus-highlight'), ANIMATION.focusHighlightDuration);
         }
